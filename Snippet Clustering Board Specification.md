@@ -1,20 +1,38 @@
 # Value Matrix Board: Specification
 
-Nov 2, 2026 · @Kwame
+Nov 2, 2026 · @Kwame · revised Dec 3, 2026 (family cells, core and context cards, interpretations and meta-interpretation)
 
 ## Purpose and scope
 
-The board is a shared, infinite-canvas tool that lays the Stage 3 snippets out as a matrix, one column per value code and one row per stakeholder side, so the team can derive categories inside each cell. The sensitizing codebook frames the analysis and the categories refine it, which is the logic of directed content analysis (Hsieh & Shannon 2005). No LLM sorting pass is used.
+The board is a shared, infinite-canvas tool that lays the Stage 3 snippets out as a grid of cells, one cell per higher-order family of codes. The rows and columns of the grid are families. The codes a family includes are listed on its cell for information only. They decide where cards are placed at import, and do nothing after that. Each card is coloured by its side, so buyer and seller cards can be told apart at a glance inside a cell. Cards from other sides are kept as context. The team derives categories inside each family cell. The sensitizing codebook frames the analysis, the families group it, and the categories refine it, which is the logic of directed content analysis (Hsieh & Shannon 2005). No LLM sorting pass is used.
 
-The board produces categories inside each cell (code × side) with names, definitions and exemplars; shared category labels that show where a category recurs across sides or codes; a note per cell; relations between categories; and a complete log of who moved, recoded or wrote what, and when. The cells and their categories are Figure 5, the multilevel typology, and Table 2. The relations feed the Discussion. The log extends the correction record into axial coding for Appendix D.
+The board produces the following:
 
-Scale, from the current review sheet (before Ahmed's adjudication): 2,619 retained snippets, 1,421 of them with more than one code. One card per snippet per code gives 4,972 cards in 116 non-empty cells. The largest cells are buyer G5 (470 cards), buyer G1 (311), multi G5 (290) and multi G1 (205); 24 cells hold fewer than five.
+- **Categories** inside each family cell, with names, definitions, exemplars and a count of their cards by side.
+- **Shared category labels** that show where a category recurs across families.
+- **A note per cell.**
+- **Interpretations:** rectangular selections of cards inside a cell. Each is annotated with a co-value summary (the interaction between buyer and seller that itself leads to value) and the four service-dominant dimensions (resources, co-creation, integration, value-in-context).
+- **Relations** between categories.
+- **A complete log** of who moved, recoded or wrote what, and when.
+
+The cells and their categories, split by side, are Figure 5, the multilevel typology, and Table 2. The relations feed the Discussion. Interpretations support meta-interpretation, which means reading the team's interpretations across families and sides, and over time (Section 7). Each interpretation keeps the record of which cards it was made from, how it changed, and how it was decided. The log extends the correction record into axial coding for Appendix D.
+
+**Core and context cards.** A card's side comes from the snippet's parties. A snippet whose parties include the buyer gets a buyer card, one whose parties include the seller gets a seller card, and one with both gets two cards, a buyer card and a seller card, in each of its families. Buyer and seller cards are the core of the analysis: piles and interpretations emerge from them. A snippet with neither party (platform, community, regulator, unattributed and so on) gets one **context** card per family, which can be placed in a pile or an interpretation to inform it, but never starts one, is never an exemplar, and is counted apart (Section 4).
+
+Scale, from the upload workbook built from the team's own decisions (the human columns of the adjudicated workbook, Malak's party marking, and the family mapping in Ahmed's agreement workbook; Section 3):
+
+- **Snippets:** 2,619, of which 1,890 have a buyer or seller party (185 have both) and 729 are context only.
+- **Cards:** 4,252, counting one buyer card and one seller card per family for each snippet with both parties.
+  - The largest families are Financial value (613 buyer, 164 seller, 276 context) and Rarity and provenance (492 buyer, 181 seller, 277 context).
+  - The smallest is Quality and aesthetics (193 buyer, 44 seller, 75 context).
+- **Repeats:** 981 snippets have cards in more than one family.
+- **No family:** 124 snippets, 113 of them with only cross-cutting codes (B5, D1, D2) and 11 with only `NEW:` proposals that no family covers (such as portfolio diversification). Of these, 41 have a seller party. All 124 are being recoded (Section 3), so the count will fall.
 
 Out of scope for this tool:
 
 - Coding relations inside the paper text itself.
 - Statistics and charts; the co-word and matrix scripts read the board's exports.
-- Editing snippet text, page or stance. Codes and sides can be changed on the board, as logged recodes (Section 5).
+- Editing snippet text, page, stance or codes. Codes are shown for information. A card's family and its side can be changed on the board, as logged recodes (Section 5).
 
 ## Users, roles and workflow
 
@@ -22,142 +40,215 @@ Three named people use the board; nobody else can open it. Every action is attri
 
 | Person | Role | Can do |
 | --- | --- | --- |
-| Kwame | Admin | Everything editors can, plus import data, lock and unlock the board, restore snapshots, export final files |
-| Malak | Editor, developer, backup runner | Move and copy cards; create, merge, split and define clusters; write notes and comments; take snapshots and run the off-site backup |
-| Ahmed | Editor | Move and copy cards; create, merge, split and define clusters; write notes and comments |
+| Kwame | Admin | Everything editors can, plus upload workbooks and import data, lock and unlock the board, export final files |
+| Malak | Editor, developer, backup runner | Move and copy cards; create, merge, split and define clusters; draw, write, decide and export interpretations; write notes and comments; save, name and revert to board states; run the off-site backup |
+| Ahmed | Editor | Move and copy cards; create, merge, split and define clusters; draw, write, decide and export interpretations; write notes and comments; save, name and revert to board states |
 
 A board session runs in this order:
 
-1. Prepare the snippet file from the adjudicated review sheet and Malak's multi marking (script, Section 3 format).
-2. Admin imports it. The board lays every card out in its code column and side row (Section 4). The import is the logged starting state.
-3. Work cell by cell, together on a call or separately: read the cards, form category piles inside the cell, name and define them, star exemplars. Recode a card when it belongs in another column or row.
-4. Give categories that recur in other cells the same shared label, and write a note for each cell.
-5. Admin freezes the categories (e.g. "categories v1"). Relations between categories are then drawn in Relate mode.
-6. Admin locks the board, takes a named snapshot, and exports the CSV files.
-7. The exports feed Figure 5, Table 2, the co-word script and the Discussion. Changes after a lock start a new board version.
+1. Prepare the upload workbook: a `Snippets` sheet with each snippet's ID, reference, quotation, open codes, families and side, and a `Families` sheet with each family's description (Section 3). Admin uploads it in the app, which checks it and shows a preview report.
+2. Admin confirms. The board places a card for each snippet in every family its codes map to, coloured by side, with context cards set apart (Section 4). The import is the logged starting state and is saved as the protected **Initial state** (Section 10). Anyone can save and name further states as work goes on, and revert to any of them.
+3. Work cell by cell, together on a call or separately: read the cards, form category piles inside the family from its core cards, add context cards where they inform a pile, name and define the piles, and star exemplars. Move a card to another family when it belongs there, or change its side from its panel.
+4. Give categories that recur in other families the same shared label, and write a note for each cell.
+5. Draw an interpretation around any group of cards whose co-value is worth recording, and fill in whichever service-dominant dimensions apply (Section 7). Interpretations can be drawn at any point after import and continue through steps 6 and 7.
+6. Admin freezes the categories (e.g. "categories v1"). Relations between categories are then drawn in Relate mode.
+7. Read the interpretations across families in the Interpretations list (meta-interpretation), and mark each one agreed, contested or archived.
+8. Admin locks the board (which saves a state automatically) and exports the CSV files.
+9. The exports feed Figure 5, Table 2, the co-word script and the Discussion. Changes after a lock start a new board version.
 
-## Input data: the snippet file
+## Input data: workbook upload
 
-The board imports one JSON file, `snippets.json`, with one record per snippet. A build script creates it from the adjudicated review sheet (`choice` column applied) and Malak's multi party marking. The board never edits these fields; they are read-only on every card.
+The data set is built inside the web app from one Excel workbook uploaded by the admin. The workbook already carries each snippet's families, so the app does no code-to-family mapping and no adjudication logic of its own. Whoever prepares the workbook makes those decisions, and the board sorts what it is given. The workbook is prepared offline by `utils/build_upload_workbook.py`, which holds no data; no data file or workbook is kept in the repository.
 
-| Field | Type | Required | Rule or example |
-| --- | --- | --- | --- |
-| `snippet_id` | string | yes | Unique. `paper_id` + `\|` + `highlight_id`, e.g. `xie_2025_it_s_a_comparison_game\|E019` (highlight IDs repeat across papers) |
-| `paper_id` | string | yes | Folder name of the paper, as in the review sheet |
-| `highlight_id` | string | yes | `E019` |
-| `cite` | string | yes | Short citation shown on the card, e.g. `Xie 2025` |
-| `text` | string | yes | Full verbatim quotation; 1 to 2,000 characters. Cards show the quotation itself; nothing is summarized |
-| `codes` | array of strings | yes | Final codes after adjudication, e.g. `["G1","F1"]`. Codebook IDs or `NEW: <label>`. Each code places a card in that code's column (Section 4) |
-| `side` | string | yes | One of `buyer`, `brand_seller`, `platform`, `community`, `multi` |
-| `multi_pairs` | array of strings | if `side` is `multi` | Pair columns marked `discussed`, e.g. `["buyer_seller","seller_platform"]`, or `["unattributed"]` |
-| `stance` | string | yes | One of `documents`, `proposes`, `critiques`, `measures` |
-| `page` | integer | no | Page number in the paper |
-| `memo` | string | no | The AI memo, shown in the expanded card |
-| `reviewer` | string | yes | Stage 3 reviewer: `Kwame` or `Malak` |
-| `source_version` | string | yes | Name of the review sheet export, e.g. `review_sheet_adjudicated_2026-11-20` |
+**Uploading.** The admin's **Import** page accepts one `.xlsx` file with these sheets:
 
-The file also carries a header object with `dataset_version`, `created_at` (ISO 8601, UTC) and `created_by`. A second small file, `codebook.json`, lists each code's `id`, `name` and first-sentence `definition` for hover text on code chips.
-
-Import validation rejects the whole file, with a report, when any `snippet_id` repeats, a required field is empty, `side` or `stance` is outside its list, or a code is neither a codebook ID nor a `NEW:` label.
-
-Example record:
-
-```json
-{
-  "snippet_id": "xie_2025_it_s_a_comparison_game|E019",
-  "paper_id": "xie_2025_it_s_a_comparison_game",
-  "highlight_id": "E019",
-  "cite": "Xie 2025",
-  "text": "<verbatim quotation from the paper>",
-  "codes": ["G1"],
-  "side": "brand_seller",
-  "multi_pairs": [],
-  "stance": "documents",
-  "page": 9,
-  "memo": "<AI memo>",
-  "reviewer": "Kwame",
-  "source_version": "review_sheet_adjudicated_2026-11-20"
-}
-```
-
-The page number in this example is illustrative, not taken from the paper.
-
-## Matrix layout
-
-Import lays every card out on a grid from its codes and side. There is no pre-placement file and no LLM sorting pass.
-
-- **Columns:** one per codebook code, in codebook order (A1 to G5), with a header band naming each source tradition (Holbrook; Sheth, Newman and Gross; Belk; Vargo and Lusch; Muñiz and O'Guinn; Han, Nunes and Drèze; NFT-specific). After G5 come one column per committed new code (hedging) and an "Other new codes" column for uncommitted `NEW:` labels.
-- **Rows:** buyer, brand seller, platform, community, then the multi rows (next table).
-- **Cards:** one per snippet per code. A snippet coded G1 and F1 gets a card in each column. These are linked copies (Section 5), and each counts fully in its cell.
-- **Cells:** each column-row crossing. A cell grows to fit its cards and category piles; a collapsed cell shows its card count and category names. An empty cell stays visible, greyed, so gaps show.
-
-Multi cards follow a board-wide toggle. It changes the view, not the data, and is not logged as an edit.
-
-| Toggle setting | Where a multi card appears | Used for |
+| Sheet | Required | Holds |
 | --- | --- | --- |
-| Pairs as rows (default; the sorting view) | In one row per multi pair present (B+S, S+P, B+P, B+C, S+C, P+C), plus a "multi, unattributed" row | Forming categories: every card sits in exactly one cell, so it is sorted once |
-| Split into sides (reading view) | Copied into each side row of its pair, e.g. a B+S card shows in the buyer row and the brand seller row, with a pair badge and its category label | Reading each side's full evidence, and the side counts for Figure 5 |
+| `Snippets` | yes | One row per snippet: its ID, reference, quotation, open codes, families and side |
+| `Families` | no, but recommended | One row per family: its description and grid position. Without it, cells are named from the `families` column and have no description |
 
-Categories are formed in the pairs-as-rows view. In the split view, multi cards carry their category labels into each side row, so nothing has to be sorted twice.
+The file is parsed by a Function on the server and never passes through the repository. The uploaded workbook is kept in Netlify Blobs with its import, with its name, size, upload time and a checksum, so every board state can be traced to the exact file it came from. A file may be up to 6 MB, the request limit for a Function; the current review workbooks are about 0.6 MB.
+
+**`Snippets` sheet.** Column names must match. Extra columns are ignored and listed in the import report.
+
+| Column | Required | Content | Use on the board |
+| --- | --- | --- | --- |
+| `snippet_id` | yes | Unique per row, and stable across uploads, e.g. `paper` + `\|` + `highlight_id` (`xie_2025_it_s_a_comparison_game\|E019`) | The key for cards, the log, interpretations and saved states |
+| `reference` | yes | Author and year, or the paper title or identifier, enough to trace the snippet back to its source. Use one form per paper, since paper counts on piles, cells and interpretations count distinct references | Shown on the card as its citation, and in full in the card's panel; filter by reference |
+| `snippet` | yes | The verbatim quotation, 1 to 2,000 characters | Shown as is; nothing is summarized |
+| `open_codes` | yes | Comma-separated sensitizing codes, e.g. `G1, G5, D1`: codebook IDs or `NEW:` labels | Information only: chips on the card, filters, and cell headers |
+| `families` | yes (may be blank) | Family names separated by **semicolons**, since names contain commas, e.g. `Rarity and provenance; Financial value` | One card per side in each family listed. A blank sends the snippet to the **No family** cell |
+| `parties` | yes (may be blank) | Comma-separated parties the snippet concerns: `buyer`, `seller`, `platform`, `community`, `unattributed`, or free text such as `regulator` | Derives the cards' sides: `buyer` gives a buyer card, `seller` a seller card, both give two cards, and neither gives one context card per family. Parsing is forgiving, so hand-marked rows import cleanly: commas or slashes separate parties (`buyer/platform` is `buyer, platform`), case is ignored, and `brand_seller` or `brand seller` counts as `seller`. A blank imports as an unmarked context card, with a warning |
+| `stance` | no | `documents`, `proposes`, `critiques` or `measures` | Card detail, filter, and evidence counts on relations |
+| `page` | no | Page number | Card panel |
+| `coder` | no | Stage 3 reviewer | Card panel and filter |
+| `memo` | no | The AI memo | Card panel |
+| `pair_question` | no | `Y` when the party marking is flagged for review | A "?" on the card, and a filter |
+
+**`Families` sheet.**
+
+| Column | Required | Content |
+| --- | --- | --- |
+| `family` | yes | The family's name, exactly as used in the `families` column |
+| `description` | yes | What the family captures; shown under the cell's title and on hover |
+| `codes` | no | The codes the family includes, comma-separated, shown on the cell header for information |
+| `grid_row`, `grid_col` | no | Where the cell sits in the grid; otherwise cells fill the grid in sheet order, four to a row |
+
+The app gives each family a short ID in sheet order, or in order of first appearance without the sheet (`FAM01`, `FAM02`, …), used in card IDs and exports; IDs are never reused. A `codebook` sheet is not needed. The app ships with codebook v1 for the hover text on code chips.
+
+**Validation and preview.** Nothing is imported until the admin has seen a preview and confirmed it.
+
+- **Errors** block the import, with the row and column named:
+  - a required column is missing;
+  - a `snippet_id` repeats;
+  - a required cell is empty;
+  - `stance` is outside its list;
+  - the quotation is too long.
+- **Warnings** let the import go ahead and appear in the preview:
+  - a family named in `families` but missing from the `Families` sheet (its cell has no description);
+  - a family in the `Families` sheet with no snippets (its cell shows empty);
+  - a row with no `parties`;
+  - an open code that is neither a codebook ID nor a `NEW:` label;
+  - snippets sent to the No family cell;
+  - ignored columns.
+- **The preview** shows counts by side, core and context, cards per family, and the No family cell, with every warning and its row number. The report downloads as a CSV.
+- **Confirming** builds the board and saves its **Initial state** (Section 10).
+
+**Preparing the workbook from the current sources.** The workbook is produced from the team's own decisions, by `utils/build_upload_workbook.py` (no data is stored in the script). Workbooks are ignored by git. The script will not overwrite an existing workbook unless given `--force`.
+
+- **Codes, side and stance** come from the human columns of the adjudicated review workbook (`Stage_3_Adjudicated_Review.xlsx`, sheet `Review`): Kwame's and Malak's decisions. `snippet_id`, `reference`, `snippet` and `coder` come from the same sheet.
+  - The `choice` column, the `Proposed New Code` column and Ahmed's classification column in `review_sheet.xlsx` are not used.
+  - Rows the reviewer deleted (blank `human`) are left out, which leaves 2,619 snippets.
+- **`parties`** comes from the human side, and for multi snippets from Malak's marking (`Stage 3 multi party marking - Malak.xlsx`, sheet `Multi_rows`).
+  - A buyer side gives `buyer`, and a brand seller side gives `seller`.
+  - A multi snippet gets both parties of each pair marked `discussed`, plus `unattributed` and the words of `other_pair`, split on "and" and on slashes (`seller and regulator` gives `seller, regulator`; `buyer/platform` gives `buyer, platform`). Its `question` flag becomes `pair_question`.
+  - The marking is final (Kwame settled Malak's questions on 3 December 2026). A multi snippet with nothing marked names no party, so it gets `unattributed` and serves as context in its cells; 103 do. A `question` counts as settled once its note holds Kwame's reply after a blank line, and only a still-unanswered question becomes `pair_question`.
+  - Remaining rows are listed on the workbook's To check sheet, with their `row_no` in the marking workbook, the coder, the problem, the parties the board would use now and Malak's note. Any change is made in the marking workbook's `Multi_rows` sheet, not in the upload workbook, and the upload workbook is then rebuilt.
+- **`families`** comes from the family mapping on the "Families and codes" sheet of Ahmed's agreement workbook (`NFT_Human_AI_Agreement.xlsx`), applied to the open codes. Only that mapping is taken from Ahmed's files. A snippet gets every family any of its codes belongs to.
+  - The cross-cutting codes B5, D1 and D2 belong to no family.
+  - A `NEW:` proposal that names hedging or a safe haven counts under Financial value, as the axial codebook directs and the team agreed on 3 December 2026. That covers 18 distinct labels on 80 snippets, including proposals that name diversification as well. A standalone diversification or portfolio-risk proposal keeps its own label and stays unmapped, as do all other proposals.
+  - **Recoding snippets with no family.** The 124 snippets that reach no family are listed in a recoding workbook (`No family recoding.xlsx`, git-ignored), each with proposed codes from Claude, the families they would give, a confidence and a reason. Kwame reviews each one: `Y` accepts the proposal, `N` adds nothing, or he types the codes to add instead. The build (`--recode`) appends accepted codes to the snippet's open codes, so families still follow from codes, and lists every change on a Recoded sheet of the upload workbook for Appendix D. Two new codes are proposed where no existing code fits: `NEW: creator_earnings`, for what creators and brands earn from primary sales (G3 covers only resale royalties), and `NEW: brand_marketing_value`, for NFTs as brand marketing tools. Each maps to a family only once one is entered for it. Snippets with no value claim keep only their cross-cutting codes.
+- The `Families` sheet takes its codes from the same mapping and its descriptions from Ahmed's axial codebook (`NFT_Valuation_Proposed_Axial_Codebook.md`):
+
+| Family | Codes | What the family captures (abridged) |
+| --- | --- | --- |
+| Practical use and access | A1, B1, G4 | What the NFT enables, how efficiently it works, and benefits a holder can use or redeem |
+| Quality and aesthetics | A2, A6 | Admiration for technical or artistic accomplishment, and appreciation of beauty or style |
+| Experience, emotion, and learning | A5, B3, B4 | Enjoyment, feelings tied to the asset, and curiosity or learning through participation |
+| Identity and social standing | F1, A3, A4 (status, esteem and signaling), C1, C2 | How ownership shapes the self, communicates identity, or confers recognition and rank |
+| Belonging and community | B2, E1, E2 | Affiliation with a group, membership in a project community, and the practices that sustain it |
+| Rarity and provenance | G1, G2 | The token's rarity or its verifiable history of creation and ownership |
+| Financial value | G3, G5, and `NEW:` proposals naming hedging or a safe haven | Resale income, expected appreciation, or hedging and safe-haven value |
+
+In this mapping no code belongs to two families, so snippets repeat across families only because their codes span families.
+
+**What the import builds.** One snippet record per row, holding every column above plus the uploaded file's name. These fields are read-only on every card. Cards are then made from each record's `families` (Section 4).
+
+**Uploading again.** An upload into a board that already has work does not merge into it. It starts a new board version with its own Initial state, and the earlier version stays readable with its saved states. Merging a revised workbook into a worked board is an open decision.
+
+## Board layout and side colours
+
+Import lays every card out from the `families` and `parties` columns of the `Snippets` sheet. There is no pre-placement file and no LLM sorting pass.
+
+- **Cells:** one per family, laid out as a grid of rows and columns (positions from the `Families` sheet). One further cell comes last: **No family**, for snippets whose `families` cell is blank. It works like a family cell. Each cell holds its buyer, seller and context cards together with its category piles. A cell grows to fit; a collapsed cell shows its buyer, seller and context counts and its category names. An empty family stays visible, greyed, so gaps show.
+- **Cell header:** the family's name and description, and the codes it includes as small chips (ID and name, with the codebook definition on hover), taken from the `Families` sheet's `codes` column. The chips are information only. Cards are not grouped by code inside a cell, and moving a card does not change its codes.
+- **Cards:** in each family listed for a snippet, one buyer card if its parties include the buyer, one seller card if they include the seller (so a snippet with both gets two), and one context card if they include neither. Each card is its own object. It has its own pile, star, position, interpretation memberships and history, so the same snippet can be read one way in one family and another way in another, or from the buyer's side and the seller's. All of a snippet's cards are linked (Section 5), and each counts fully in its cell.
+- **Uncategorized area:** cards not yet in a pile sit at the top of the cell in bands, in this order: buyer, seller, then a **Context** band. The context band is collapsed by default, showing its count; one click opens it. Piles take cards from any band.
+
+**Core and context.** Buyer and seller cards are **core**. Context cards are those of snippets with neither party.
+
+- **Context cards** can be added to a pile or an interpretation, where they sit in a separate Context strip below the core cards.
+- **No context-only objects.** A pile or interpretation must hold at least one core card; a selection of context cards alone cannot start one.
+- **No context exemplars.** Context cards cannot be starred as exemplars.
+- **Counted apart.** Context cards are counted separately everywhere: on piles, cells, interpretations, and in Figure 5 and Table 2.
+- **Core status follows the parties.** Changing a snippet's parties (Section 5) adds or removes its buyer and seller cards; a pile left with no core card is flagged for review.
+
+**Side colours.** Colour is spent on the two core sides, so buyer and seller cards can be told apart inside a cell at a glance.
+
+| Card | Colouring | Badge |
+| --- | --- | --- |
+| Buyer | Light tint of the buyer colour across the whole card, with a full-strength stripe on the left edge | B, plus the snippet's other parties, e.g. B · +S · +P |
+| Seller | The same, in the seller colour | S, plus the other parties, e.g. S · +B |
+| Context | Neutral grey fill and stripe, with a small "context" tag | The snippet's parties, e.g. P · C, or `unattributed`, or `regulator` |
+
+Buyer and seller take two strongly distinct colours (for example blue and orange, which stay apart under common colour blindness). No other party has a colour of its own. Colour is never the only signal: every card also carries its badge.
+
+**Buyer and seller twins.** When a snippet has both parties, its buyer card and seller card in a family are twins. Each shows a "+S" or "+B" badge, and clicking the badge highlights the twin. Twins can sit in different piles, since the same passage can say one thing about buyer value and another about seller value. They can sit in the same interpretation, which is often where a co-value reading starts.
+
+**Side highlight and context toggle.** A toolbar control picks buyer, seller or all (the default); cards of the other side dim. A second control shows or hides context cards across the board. Both change the view, not the data, and are not logged. For counts by side, each card counts under its own side (Section 11).
 
 ## Canvas and interaction
 
-The canvas is infinite in both directions, with pan (drag on empty space or trackpad), zoom (wheel or pinch, 5% to 400%), a minimap, a "fit all" button, and a "go to cell" box (type `G1 buyer`). Column and row headers stay pinned to the screen edges while panning. Four kinds of object live on it.
+The canvas is infinite in both directions, with pan (drag on empty space or trackpad), zoom (wheel or pinch, 5% to 400%), a minimap, a "fit all" button, and a "go to cell" box (type a family's name or ID). Each cell's header stays pinned at the top of the cell while panning through it. Five kinds of object live on it.
 
 | Object | What it is | What people do with it |
 | --- | --- | --- |
-| Card | One snippet under one code | Drag within its cell, recode by dragging to another cell, copy, open to read in full, star as exemplar, comment on |
-| Cell | One code × side crossing, holding cards and category piles | Open in focus mode, write the cell note, collapse |
-| Category pile | A category inside a cell: a titled container of cards | Create, name, define, label, merge, split, archive |
+| Card | One snippet in one family | Drag within its cell, move to another family, copy, open to read in full, star as exemplar (core cards only), comment on |
+| Cell | One family, holding the cards of every side and its category piles | Open in focus mode, write the cell note, collapse |
+| Category pile | A category inside a cell: a titled container of core cards, with any context cards set apart | Create, name, define, label, merge, split, archive |
+| Interpretation | A rectangle drawn over a group of cards inside one cell, with a structured note on their co-value (Section 7) | Draw, write, add or remove cards, set status, compare, comment on, archive |
 | Note | A free sticky note, not tied to any card | Write, move, colour, delete (soft delete, logged) |
 
-**Cards.** A collapsed card is 280 px wide and shows the first five lines of the verbatim quotation (cut at a word, with a fade; never summarized), the short citation, and the side. Side is shown twice so colour is never the only signal: a coloured left stripe and a letter badge (B buyer, S brand seller, P platform, C community, M multi; a multi card shows its pair badge, e.g. B+S). A recoded card also shows a small "recoded from G1" badge. Clicking a card opens a side panel with the full quotation, page, stance, memo, all of the snippet's codes, Stage 3 reviewer, the comment thread, and its history (Section 7).
+**Cards.** A collapsed card is 280 px wide and shows the following:
 
-**Recoding.** Dragging a card into another column changes its code; dragging it into another row changes its side. Either asks for a one-line reason and is logged as a recode, not an ordinary move, and feeds the correction log for Appendix D. The card's side panel lists every recode with person, time and reason, and a **Revert** button undoes the latest one: the card returns to its previous cell, and to its previous category pile if that pile still exists (otherwise to the cell's uncategorized area). A revert is itself logged. Adding a code to a snippet is a copy followed by a recode of the copy.
+- the first five lines of the verbatim quotation, cut at a word, with a fade, and never summarized;
+- the short citation;
+- the side, shown three ways so colour is never the only signal: the card's colouring (Section 4), its left stripe, and a badge (B buyer or S seller, with the snippet's other parties, or for context cards their parties). A "?" is added if Malak flagged the party marking;
+- the snippet's codes as small grey chips, for information, with the codes the `Families` sheet lists for this family in bold and cross-cutting codes (B5, D1, D2) outlined. Cross-cutting codes can point to an interpretation's dimensions: D1 to Co-creation, B5 to Value-in-context;
+- an "in 3 families" badge when the snippet also has cards in other families.
 
-**Copies.** Import makes one linked copy per code, so a multi-coded snippet already sits in each of its columns. A + icon on a card makes a further copy, for a snippet that belongs in two category piles of the same cell. Copies share the snippet's ID and carry a copy number; each shows a "1 of 3"-style badge, and clicking the badge highlights the other copies. A copy's × icon removes it (logged); the last copy cannot be removed. Comments belong to the snippet and show on every copy; stars belong to the copy, since an exemplar is chosen for a category. Every copy counts fully in its cell and category.
+A card that was moved between families also shows a small "moved from <family>" badge. Clicking a card opens a side panel with the full quotation, page, stance, memo, all of the snippet's codes, its families, Stage 3 reviewer, the interpretations this card belongs to, the comment thread, and its history (Section 9).
 
-**Categories inside a cell.** A new cell holds its cards in an uncategorized area. People form category piles inside the cell; a pile cannot hold cards from another cell. A pile shows its name, the number of cards and papers, and its starred exemplars. Its side panel holds the fields that become the category definition: `name`, `definition`, `inclusion note` (what belongs and what does not), and the exemplars.
+**Moving between families, and changing parties.** Dragging a card into another family's cell moves that card to the other family; the snippet's codes do not change. **Change parties** in the card's panel changes the snippet's parties. Adding the buyer or seller adds that side's card in each of the snippet's families (uncategorized), removing one removes those cards (the board first lists any piles and interpretations they are in), and a snippet left with neither gets context cards. Either change asks for a one-line reason and is logged as a recode, not an ordinary move, and feeds the correction log for Appendix D. The card's side panel lists every recode with person, time and reason, and a **Revert** button undoes the latest one: the card returns to its previous family, and to its previous category pile if that pile still exists (otherwise to the cell's uncategorized area). A revert is itself logged. **Copy to family** in the card's panel puts a further card of the snippet into another family without removing this one; it is logged as a copy followed by a recode of the copy.
 
-**Shared category labels.** A category that recurs in other cells (the same idea in buyer G1 and brand seller G1, or in G1 and F1) gets the same label from a board-wide label list, while each cell keeps its own pile and definition. Clicking a label highlights every pile that carries it. This shows, column by column, where a category appears at several levels, and lets a category that cuts across codes be read as one. Pile operations:
+**Copies.** Import makes one card per snippet per family, so a snippet already sits in each of its families. A + icon on a card makes a further copy in the same family, for a snippet that belongs in two category piles there. All cards of one snippet share its ID and each has its own card ID: the snippet ID, the family, the side (`B`, `S` or `X` for context) and a copy number, e.g. `xie_2025_it_s_a_comparison_game|E019@FAM03:S#1`. Each shows a "1 of 3"-style badge, and clicking the badge highlights the snippet's other cards in every family. A copy's × icon removes it (logged); a snippet's last card cannot be removed. Comments belong to the snippet and show on every card. Everything else belongs to the card: its pile, star, position and interpretation memberships. Every card counts fully in its cell and category.
 
-- Create: select cards in a cell and press "New category".
+**Categories inside a cell.** A new cell holds its cards in an uncategorized area. People form category piles inside the cell from core cards; a pile cannot hold cards from another cell. A pile shows its name, the number of cards and papers, a thin bar of its core cards by side (in the side colours, with letter counts such as "B 12 · S 5"), its context count ("+ 4 context"), and its starred exemplars. Its side panel holds the fields that become the category definition: `name`, `definition`, `inclusion note` (what belongs and what does not), and the exemplars. Context cards are listed under their own heading.
+
+**Shared category labels.** A category that recurs in other families gets the same label from a board-wide label list, while each cell keeps its own pile and definition. Clicking a label highlights every pile that carries it. This lets a category that cuts across families be read as one. Where a category appears at several levels shows inside each pile, through its side bar. Pile operations:
+
+- Create: select cards in a cell (at least one of them core) and press "New category".
 - Label: pick a shared label from the list, or make a new one.
 - Merge: drag one pile's title onto another in the same cell; the panel asks which name and definition to keep and stores the other in the log.
 - Split: select cards inside a pile and press "Split out".
 - Archive: removes an empty or rejected pile from the cell; it stays in the category list and the log.
-- Layout inside a pile: grid or stack, sorted by paper, by stance, or by date added.
-- Focus mode: double-clicking a cell opens it full screen, with the uncategorized cards on the left and the piles on the right. Large cells (buyer G5 holds 470 cards) are sorted here.
+- Layout inside a pile: grid or stack, sorted by paper, by stance, or by date added; core cards first, then the Context strip.
+- Focus mode: double-clicking a cell opens it full screen, with the uncategorized cards on the left, in their bands, and the piles on the right. Large cells are sorted here.
 
 **Looking inside a pile before adding to it.** Anyone must be able to read what a pile holds before deciding whether a card belongs there, without moving anything:
 
 - **Open in place.** Double-clicking a pile expands it on the canvas into a readable grid of its cards, at full card size, whatever the current zoom. Pressing Esc or clicking outside collapses it again. Expanding and collapsing are not logged.
-- **Pile panel.** Clicking a pile's title opens its side panel: name, definition, inclusion note, starred exemplars at the top, then a scrollable list of every card's opening lines, citation and side badge. Clicking an entry opens that card's full quotation.
+- **Pile panel.** Clicking a pile's title opens its side panel: name, definition, inclusion note, starred exemplars at the top, then a scrollable list of every card's opening lines, citation and side badge, core first and context after. Clicking an entry opens that card's full quotation.
 - **Compare while holding a card.** With one card selected, opening a pile's panel shows the selected card pinned at the top of the panel, so it can be read against the pile's definition and exemplars. A "Move here" button in the panel files it.
-- **Peek on hover.** Hovering over a collapsed pile for half a second, or holding a dragged card over it, shows a preview: the definition's first line, the three exemplars (or the first three cards), and the count by side. Releasing the card files it; moving away cancels.
+- **Peek on hover.** Hovering over a collapsed pile for half a second, or holding a dragged card over it, shows a preview: the definition's first line, the three exemplars (or the first three core cards), and the count by side. Releasing the card files it; moving away cancels.
 - **Two piles side by side.** The side panel can hold two piles at once in columns, for deciding between two candidate piles or before a merge.
 
 **Selection and moves.** Shift-click and lasso select several cards. Dragging a selection moves all of it. Every move, merge or split is one undoable step for the person who made it (undo and redo with Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z).
 
-**Find and filter.** A search box matches quotation text, citation and memo, and highlights matching cards (others dim). Filters: code, side, multi pair, stance, paper, Stage 3 reviewer, starred, copied, recoded, uncategorized, shared label, has comments, and "moved by" a person.
+**Find and filter.** A search box matches quotation text, citation and memo, and highlights matching cards (others dim). Filters:
 
-**Overview zoom.** Below 25% zoom, cards disappear and each cell becomes a tile shaded by card count, showing its count, the share of cards already categorized, and its category names. The board then reads as a heatmap of the matrix, a working draft of Figure 5. Between 25% and 50%, cards render as small dots coloured by side; above 50%, cards show their text.
+- **Placement:** family, code (information: cards whose snippet carries the code), in several families.
+- **Side and parties:** side (buyer, seller, context), party (any value in `parties`), twins, unmarked, flagged party marking.
+- **Source:** stance, reference, Stage 3 reviewer.
+- **Card state:** starred, copied, recoded, uncategorized, shared label, has comments, in an interpretation (any, or a given one).
+- **People:** "moved by" a person.
+
+**Overview zoom.** Below 25% zoom, cards disappear and each cell becomes a tile. The tile shows the family name, its card count, a bar of its core cards by side, its context count, the share of cards already categorized, its category names with their own side bars, and its number of interpretations. The board then reads as a working draft of Figure 5. Between 25% and 50%, cards render as small dots coloured by side (context cards grey). Above 50%, cards show their text.
 
 ## Cell notes and relations
 
 Cell notes and relations are made on the same board, so each stays tied to categories and snippets. The toolbar switches between two modes, **Sort** and **Relate**. Before relations are drawn, the admin freezes the categories (e.g. "categories v1"), so relations point at stable category IDs.
 
-**Cell notes.** Each cell has a note for the conditions under which that value form is documented at that level, and for how its categories differ. Read across a column, the notes and categories give Figure 5, the multilevel typology: the same value form answered at each level and side.
+**Cell notes.** Each family cell has a note for the conditions under which that family of value forms is documented on the buyer and seller sides, what the context cards add, and how its categories differ. The note panel shows the cell's counts by side and its context count. Read together, the notes and categories give Figure 5, the multilevel typology: each family answered at each level and side.
 
 - Dragging a card onto a cell note cites it as evidence (stored as its `snippet_id`).
 - An LLM may draft a cell note from the cell's cards and category definitions. The draft is labelled as such until a person edits and accepts it.
-- In the split-into-sides view, a cell note can also be read per side for the multi cards it contains.
 
-**Relate two categories.** Relations between categories feed the Discussion (manuscript Section 6), where integration across value forms is addressed; Relate mode records them as they come up. Dragging from one category pile to another, in the same column or across columns and rows, draws an arrow. Opening the arrow shows the two categories side by side with their definitions and cards, plus a relation form:
+**Relate two categories.** Relations between categories feed the Discussion (manuscript Section 6), where integration across value forms is addressed; Relate mode records them as they come up. Dragging from one category pile to another, in the same family or across families, draws an arrow. Opening the arrow shows the two categories side by side with their definitions and cards, plus a relation form:
 
 | Field | Values | Notes |
 | --- | --- | --- |
-| From, To | Two category piles; each carries its cell (code and side) | e.g. engineered scarcity (G1, brand seller) to status display (F1, buyer) |
+| From, To | Two category piles; each carries its family and its side bar | e.g. engineered scarcity (in one family) to status display (in another) |
 | Relation | leads to, enables, constrains, moderates, mediates, amplifies, dampens | A draft set, to be confirmed when Discussion work begins |
 | Direction | one way, both ways | "Or vice versa" is both ways; two arrows if the conditions differ by direction |
 | Condition or context | Free text | e.g. "when the collection is tied to a luxury brand" |
@@ -168,7 +259,7 @@ Cell notes and relations are made on the same board, so each stays tied to categ
 | Status | proposed, agreed, rejected | Set after discussion |
 | Author, date | Automatic |  |
 
-Arrow width grows with the number of evidence papers; inferred relations are dashed. Filters show only asserted or only inferred relations, or only cross-level ones (lanes on different sides).
+Arrow width grows with the number of evidence papers; inferred relations are dashed. Filters show only asserted or only inferred relations, or only cross-level ones (where most of one category's cards are on a different side from most of the other's).
 
 **Proposition list.** Any agreed relation can be marked as a proposition candidate with draft wording. The list exports as `propositions.csv`, each row linked to its relation and evidence, for manuscript Sections 5.4 and 6.
 
@@ -176,17 +267,94 @@ Arrow width grows with the number of evidence papers; inferred relations are das
 
 - Category IDs are never reused. A merge keeps one ID and retires the other.
 - Splitting, merging or relabelling a frozen category that has relations flags them for review instead of deleting them.
-- Evidence points at the snippet, not the card's position. If an evidence card is later moved or recoded, the note or relation shows a warning.
+- Evidence points at the snippet, not the card's position. If an evidence card is later moved, moved to another family or recoded, the note or relation shows a warning.
+
+## Interpretations and meta-interpretation
+
+A category says what a group of cards is. An interpretation records what a group of cards, read together, shows about co-value (the interaction between buyer and seller that itself leads to value), in the terms of service-dominant logic (Vargo and Lusch). Each interpretation also carries its own record: who drew it, which cards and categories it rests on, every version of its text, and how the team decided on it. Meta-interpretation is the second reading. The team reads its interpretations across families and sides, and over their history, to see where readings converge, where they differ, and how they changed. The board keeps enough of that record for meta-interpretation to be done from the board and its exports alone.
+
+Interpretations differ from cell notes. A cell has exactly one note, which covers the whole cell: the conditions under which that family is documented and how its categories differ. A cell can hold any number of interpretations, each over a chosen group of cards, which may come from several piles and from the uncategorized area. Because a cell holds both sides, one interpretation can take in buyer and seller cards together, twins included, which a co-value reading usually needs, and the side colours show at once which sides it rests on. Context cards can be included to inform the reading, and are listed apart; an interpretation needs at least one core card.
+
+An interpretation is tied to cards, not to snippets. A snippet with cards in families 1 and 3 can belong to an interpretation in family 1 and not in family 3, or to different interpretations in each, because each family's card has its own connection to its own interpretive summaries.
+
+Interpretations are shared, like cards and piles. They belong to the board, not to the person who drew them. Anyone signed in can open, edit, reshape, change the status of or archive any interpretation, and everyone sees the same interpretations in the same places. The log records who did what, for tracking, but it gives no one ownership.
+
+**Drawing an interpretation.**
+
+- Pressing **New interpretation** in the toolbar (or the `I` key) arms a rectangle tool. Dragging on the canvas then draws a rectangle. The rectangle belongs to the cell where the drag started and is clipped to that cell's edges. It can cover several category piles and part of the uncategorized area.
+- Alternatively, select cards in one cell (shift-click or lasso) and press **New interpretation**. The rectangle is drawn around the selection.
+- Cards whose centre lies inside the rectangle become its members. The rectangle's area takes a light neutral wash behind the cards and each member card gets a neutral outline, so the side colours stay readable. The rectangle shows a thin dashed outline with an ID chip (e.g. `I-12`, followed by its title if one is set). The interpretation panel opens on creation.
+- Interpretations are drawn in Sort mode and in focus mode. In Relate mode they stay visible and can be opened, but they are read-only.
+- An interpretation stays inside one cell. Reading across cells happens in the Interpretations list described below.
+- Interpretations may overlap. A card in two interpretations carries both chips, and the outline is the same.
+
+**Membership.** Membership is a stored list of card IDs (snippet ID, family and copy number), so it holds that family's card and no other. It is not recomputed from the rectangle's area, because cards move when piles are re-laid out or sorted.
+
+- The rectangle can be moved and resized. After a resize the board asks whether to add the cards now inside it and remove the cards now outside it. Each addition or removal is logged.
+- A card dropped inside an existing rectangle is not added on its own; a small "Add to I-12" prompt appears beside it. Ignoring the prompt leaves the card out.
+- A member card that is moved outside the rectangle stays a member, and the chip shows a warning (e.g. "2 members outside"). **Fit to members** redraws the rectangle around the current members.
+- A member card that is moved to another family stays a member and is flagged "moved out", following the Sort mode rule that evidence points at the snippet (end of Section 6). It can then be removed from the panel.
+- Cards can also be added or removed from the panel: **Add selected** and an × beside each member.
+
+**The interpretation panel.** Opening an interpretation shows the following fields. All of the text fields are optional, so a person can fill in only the dimensions the cards speak to. Each field shows its short description in small text under its name, and the description stays visible while the person types, so nobody needs the codebook open to fill it in.
+
+| Field | Short description shown under the field name | Notes |
+| --- | --- | --- |
+| Title | A short name for this reading | Optional; the chip shows the ID alone until one is set |
+| Co-value summary | The interaction between buyer and seller that itself leads to value | Free text |
+| Resources | Seller resources vs. buyer resources | Free text |
+| Co-creation | Touch points between buyers and sellers | Free text |
+| Integration | How either side integrates or uses an offering, data or interactions | Free text |
+| Value-in-context | The same offering yields different value depending on environment, timing and larger contexts, such as institutions | Free text |
+| Status | draft, agreed, contested, archived | Defaults to draft; see "Decisions" below |
+| Status reason | One line | Asked for when the status changes to agreed, contested or archived |
+| Members | Automatic | A side mix at the top (e.g. B 5 · S 4, 2 twin pairs, + 2 context), then each core member's opening lines, citation, side badge and current pile, then the context members under their own heading |
+| Context at drawing | Automatic | For each member: its pile, category name, shared label, family, side and core or context status when it was added, and the category version in force (`unfrozen` or e.g. `categories v1`) |
+| Created by, created, last saved by, last saved | Automatic | For tracking only; they give no one ownership |
+
+The chip and the list show four small letter markers, **R**, **Co**, **I** and **V**, one per dimension, each filled when its field has text. This shows at a glance which dimensions a reading covers, without relying on colour. An interpretation with no text at all keeps the plain chip and is listed under the "empty" filter.
+
+The panel also has a comment thread (Section 8), a **History** tab, and a **Compare** button. The History tab lists every saved version, with who saved it, when, and the text that changed. The Compare button places a second interpretation beside the first in two columns, in the same way as piles.
+
+**Tracking.** Interpretations are always logged (Section 9), but at the grain of a saved version, not of typing, so the log does not swell. As a rough guide, an interpretation drawn, filled in over two sittings and agreed adds about four events.
+
+- **Creation** is one event, holding the rectangle, the initial members and each member's context at drawing.
+- **Saving** is one event per save. Typing is not logged. A version is saved when the person presses **Save**, closes the panel, or lets the soft lock lapse after 30 seconds idle, and only if something changed. The event holds the old and new text of the fields that changed, and nothing for the fields that did not. Others see the new text when it is saved; while someone is typing, the soft lock (Section 8) shows who is editing.
+- **Member changes** are one event per gesture. A resize that adds three cards and removes one is a single event listing all four, with each added card's context.
+- **Moves and resizes** of the rectangle are one event per completed drag, written on release. They are kept so the board can be rebuilt from the log, and are hidden from history views by default.
+- **Status changes** are one event each, with the reason.
+- When a category that members belong to is later merged, split, renamed or retired, the interpretation keeps the context it recorded and shows a notice that its categories have changed since it was drawn. The reading therefore always says what the cards were categorized as at the time it was made.
+
+**Decisions.** The status records where the team stands on each reading.
+
+- **draft:** the default, and any reading not yet discussed.
+- **agreed:** the team accepts the reading. Records who set it and when.
+- **contested:** at least one person disagrees. A reason is required, and the comment thread is where the disagreement is argued. A contested reading may be the more interesting finding, so it is kept as it is, not rewritten.
+- **archived:** withdrawn. It leaves the canvas but stays in the Interpretations list (behind a filter), in the log and in the exports.
+
+Saving a text change to an agreed interpretation returns it to draft, and the change of status is recorded in the same save event. An "agreed" status therefore always refers to the current text, and the History tab shows the version that was agreed earlier.
+
+**The Interpretations list (meta-interpretation).** A toolbar button opens a board-wide list of interpretations in the side panel. It can be widened to the full screen.
+
+- One row per interpretation: ID, title, family, side mix (e.g. B 5 · S 4, 2 twin pairs, + 2 context), number of cards and papers, the four dimension markers, status, and when it was last saved and by whom.
+- Filters: family, code (information), side mix (includes buyer, includes seller, includes both, includes context), dimension filled (e.g. "has Co-creation"), status, "saved by" a person, date range, contains a given category or shared label, and a text search across every field.
+- **Read by dimension.** Picking one dimension (e.g. Value-in-context) shows that field from every interpretation that has it, grouped by family, each with its side mix. This lets the same dimension be read across families and levels, in the same way as Figure 5 reads a family across levels.
+- **Overlaps.** Interpretations whose memberships overlap are marked, so two readings of the same cards can be compared. So are interpretations in different families that rest on cards of the same snippets, so the same evidence can be read across families.
+- **Read over time.** Each row expands to show its version history and status changes, so the list can show how a reading developed.
+- Clicking a row jumps to its rectangle on the canvas and opens its panel.
+
+**Export CSV.** The list has an **Export CSV** button that anyone signed in can use, at any time and without the admin. It downloads one file, `<board version>_<date>_interpretations.csv` (columns in Section 11), with the interpretations the list currently shows (all of them when no filter is set). The file holds one row per saved version, and each row repeats every field as it stood at that version, so any row can be read on its own in a spreadsheet. An `is_current` column marks each interpretation's latest version, so filtering on it gives the current state. The export is logged as an `export` event. The admin's full export (Section 11) includes the same file, unfiltered.
 
 ## Multi-user collaboration
 
 Up to five people can work on one board at the same time, live, without overwriting each other's work.
 
-- **Presence.** An avatar row shows who is signed in to the board, refreshed on every poll. Clicking an avatar jumps to that person's current view, which helps on a call. Live cursors are not included (Section 11).
+- **One shared board.** There is one board state, and everyone sees the same thing. Cards, piles, interpretations, cell notes and notes belong to the board, not to whoever made or last moved them. Anyone signed in can move or edit any of them. There are no personal layers or private copies. Zoom, pan, expanded piles and open panels are the only things that differ between browsers.
+- **Presence.** An avatar row shows who is signed in to the board, refreshed on every poll. Clicking an avatar jumps to that person's current view, which helps on a call. Live cursors are not included (Section 13).
 - **Live updates.** A move, rename or note made by one person appears for everyone else within about two seconds, through polling of the event log.
-- **Soft locks.** While someone drags a card or edits a pile's definition, that object shows their colour and name, and others cannot grab it. Locks are stored in the database, so every browser sees them on its next poll. A lock releases on drop, on closing the panel, or after 30 seconds of inactivity.
+- **Soft locks.** While someone drags a card, edits a pile's definition, or edits an interpretation's fields or rectangle, that object shows their colour and name, and others cannot grab it. Locks are stored in the database, so every browser sees them on its next poll. A lock releases on drop, on closing the panel, or after 30 seconds of inactivity.
 - **Conflicts.** If two changes to the same object arrive together, the Function applies them in order of arrival. Both are kept in the log, the later one is flagged as a conflict, and the person whose change was overtaken sees a notice.
-- **Comments.** Cards and piles each carry a comment thread with author and time. A comment can be marked resolved. Comments are separate from pile definitions, so discussion does not clutter the category text.
+- **Comments.** Cards, piles and interpretations each carry a comment thread with author and time. A comment can be marked resolved. Comments are separate from pile definitions, so discussion does not clutter the category text.
 - **Follow mode.** On a call, the admin can turn on "follow me" so everyone's view tracks the admin's canvas position.
 - **Lost connection.** If polling fails, the board shows a banner and blocks edits until it reconnects, so no one works on a stale copy. Offline editing is not required.
 
@@ -202,63 +370,80 @@ Every change is written to an append-only event log before it shows on screen. E
 | `user` | string | `malak` |
 | `session_id` | string | one per sign-in |
 | `action` | enum (list below) | `card_move` |
-| `target_type` | `card`, `pile`, `note`, `board` | `card` |
+| `target_type` | `card`, `pile`, `interpretation`, `note`, `board` | `card` |
 | `target_id` | string | `xie_2025_it_s_a_comparison_game\|E019` |
 | `before` | object | `{"pile":"P07","x":120,"y":40}` |
 | `after` | object | `{"pile":"P12","x":64,"y":300}` |
 | `conflict` | boolean | `false` |
 
-Logged actions: `import`, `card_move` (within a cell, into or out of a category), `card_reposition` (inside a pile; stored but filtered out of history views by default), `card_recode` (to another column or row, with reason), `card_recode_revert`, `card_copy`, `card_copy_remove`, `card_star`, `category_create`, `category_rename`, `category_define`, `category_label`, `category_merge`, `category_split`, `category_archive`, `label_create`, `label_rename`, `cell_note_edit`, `cell_note_accept`, `note_create`, `note_edit`, `note_delete`, `comment_add`, `comment_resolve`, `categories_freeze`, `relation_create`, `relation_edit`, `relation_status`, `relation_remove`, `evidence_add`, `evidence_remove`, `proposition_edit`, `board_lock`, `board_unlock`, `snapshot_create`, `snapshot_restore`, `backup_download`, `export`, `sign_in`. The multi view toggle is not logged, since it changes no data. A card's `target_id` is the snippet ID plus its copy number, e.g. `xie_2025_it_s_a_comparison_game|E019#2`.
+Logged actions: `import`, `card_move` (within a cell, into or out of a category), `card_reposition` (inside a pile; stored but filtered out of history views by default), `card_recode` (to another family, or a change of side from the card's panel, with reason), `card_recode_revert`, `card_copy`, `card_copy_remove`, `card_star`, `category_create`, `category_rename`, `category_define`, `category_label`, `category_merge`, `category_split`, `category_archive`, `label_create`, `label_rename`, `cell_note_edit`, `cell_note_accept`, `note_create`, `note_edit`, `note_delete`, `comment_add`, `comment_resolve`, `categories_freeze`, `relation_create`, `relation_edit`, `relation_status`, `relation_remove`, `evidence_add`, `evidence_remove`, `proposition_edit`, `interpretation_create`, `interpretation_save` (one per save, holding only the fields that changed, with old and new text), `interpretation_members` (one per gesture, listing the cards added, with their context, and the cards removed), `interpretation_reshape` (one per completed move or resize; filtered out of history views by default), `interpretation_status` (with reason), `board_lock`, `board_unlock`, `state_save`, `state_rename`, `state_revert`, `backup_download`, `export`, `sign_in`. The side highlight and context toggle are not logged, since they change no data. A card's `target_id` is its card ID: the snippet ID, family and copy number, e.g. `xie_2025_it_s_a_comparison_game|E019@FAM03#2`. The `import` event records the uploaded files (names, sizes, checksums), the import report's counts and the Initial state it saved.
 
 The log is visible in three places:
 
-- **Card history**, in the card's side panel: every pile the card has been in, who moved it, when, and any comment made at the time. This answers "where did this go and who put it there".
+- **Card history**, in the card's side panel: every family and pile the card has been in, who moved it, when, and any comment made at the time. This answers "where did this go and who put it there".
 - **Pile history**, in the pile's panel: renames, definition edits (with the old text), merges and splits.
+- **Interpretation history**, in the interpretation's panel: every saved version, member additions and removals, and status changes with their reasons (Section 7).
 - **Board activity feed**, a filterable list of all events by person, action and date, with a "jump to" link for each.
 
-The log exports as `events.json` and as `events.csv` (one row per event, `before` and `after` flattened to text). For Appendix D, a summary export counts events by person and action, and lists every recode and revert, and every category merge and split.
+The log exports as `events.json` and as `events.csv` (one row per event, `before` and `after` flattened to text). For Appendix D, a summary export counts events by person and action, and lists every recode and revert, every category merge and split, and every interpretation status change.
 
-## Backups and recovery
+## Saved states, backups and recovery
 
-No action on the board, by anyone, can lose work that is more than 15 minutes old. Backups exist in two places so that a hosting failure does not take them with it.
+No action on the board, by anyone, can lose work that is more than 15 minutes old, and anyone can take the board back to a state they saved.
+
+**Saved states.** A saved state is the whole board at one moment: every card's family, pile and position, the categories, labels, cell notes, notes, comments, interpretations and relations.
+
+- **Saving.** Anyone signed in can press **Save state**, give it a name (e.g. "before merge session 3") and an optional note. Saving changes nothing on the board.
+- **Initial state.** The import saves the board as it stood straight after the upload, named "Initial state" with the upload's file names and date. It is protected: it cannot be renamed or deleted.
+- **Automatic states.** The app also saves a state on every lock ("Locked: <name>"), and before every revert (next item).
+- **The States panel** lists every saved state with its name, note, who saved it, when, and its counts of piles, categorized cards and interpretations. Any state can be opened read-only, as a preview of the board as it was, and compared with the current board by those counts.
+- **Reverting.** Anyone signed in can revert the board to a saved state. A dialog names the state and shows what will change (piles, categorized cards and interpretations, now and then); the person confirms. Before reverting, the app saves the current board as "Before revert to <name>", so any revert can itself be reverted.
+  - Everyone online sees a notice saying who reverted, to which state. Open panels reload and soft locks are released.
+  - A revert never rewrites history. It is one `state_revert` event, the board after it is a copy of the saved state, and every event in between stays in the log.
+  - Reverting is blocked while the board is locked.
+- **Keeping states.** Saved states are kept for the life of the board version. They can be renamed (except the Initial state) but not deleted.
+
+**Backups.** Backups exist in two places, so that a hosting failure does not take them with them.
 
 | Backup | When | Kept | Where | Run by |
 | --- | --- | --- | --- | --- |
-| App snapshot | Every 15 minutes while edits are happening, written by a scheduled Function | 30 days | CSV files in Netlify Blobs | Automatic |
-| Named snapshot | When someone takes one (e.g. "before merge session 3"), and automatically on every lock | Forever | CSV files in Netlify Blobs | Malak, or Kwame |
+| Saved states | When someone saves one; at import (Initial state); on every lock; before every revert | For the life of the board version | CSV files in Netlify Blobs | Anyone, or automatic |
+| Automatic snapshot | Every 15 minutes while edits are happening, written by a scheduled Function | 30 days, listed in the States panel under "Automatic" | CSV files in Netlify Blobs | Automatic |
 | Netlify backup | Once a day, plus one on each production deploy | 3 days on Free, 7 on Personal, 30 on Pro | Netlify; restored only by the Team Owner, and a restore replaces the whole database | Automatic |
-| Off-site copy | Each working day, plus after every lock | Forever | The project folder on Kwame's computer, as a ZIP of the snapshot's CSV files | Malak takes and checks the snapshot; the ZIP is downloaded to Kwame's computer |
+| Off-site copy | Each working day, plus after every lock | Forever | The project folder on Kwame's computer, as a ZIP of the latest saved state's CSV files and the uploaded workbooks | Malak takes and checks it; the ZIP is downloaded to Kwame's computer |
 
-Netlify's own backups have no point-in-time restore, and restoring one loses every change made after it, so they are a last resort. Day-to-day restores use the app's snapshots.
+Netlify's own backups have no point-in-time restore, and restoring one loses every change made after it, so they are a last resort. Day-to-day recovery uses saved states and automatic snapshots, which can be reverted to in the same way.
 
-A snapshot is the full set of CSV files in Section 9, stored together in Netlify Blobs under one timestamped name and downloadable as one ZIP. CSV keeps every backup readable in a spreadsheet without the app.
+A saved state or snapshot is the full set of CSV files in Section 11, stored together in Netlify Blobs under one name and downloadable as one ZIP. CSV keeps every backup readable in a spreadsheet without the app.
 
-Restoring never overwrites history. The admin picks a snapshot, sees a preview of the board as it was, and confirms. The restore becomes a new `snapshot_restore` event, and the board state after it is a copy of the snapshot; every event in between stays in the log.
-
-As a last resort, the board can be rebuilt from the files on Kwame's computer alone: import `snippets.json`, then load the latest snapshot's CSV files. Malak should test this rebuild once on the mock data before real data goes on the board.
+As a last resort, the board can be rebuilt from the files on Kwame's computer alone: upload the same workbooks, then load the latest saved state's CSV files. Malak should test this rebuild once on the mock data before real data goes on the board.
 
 ## Outputs
 
-The admin's "Export" button writes nine CSV files, named with the board version and date, e.g. `v1-pilot_2026-11-24_assignments.csv`.
+The admin's "Export" button writes twelve CSV files, named with the board version and date, e.g. `v1-pilot_2026-11-24_assignments.csv`.
 
 | File | One row per | Columns |
 | --- | --- | --- |
-| `assignments.csv` | card (one per snippet per code, plus extra copies) | `snippet_id, copy, paper_id, highlight_id, cite, original_code, code, original_side, side, multi_pairs, stance, recoded, category_id, category_name, shared_label, exemplar, last_moved_by, last_moved_at` |
-| `categories.csv` | category pile | `category_id, cell_code, cell_side, name, definition, inclusion_note, shared_label, n_cards, n_snippets, n_papers, exemplar_ids, created_by, last_edited_by, last_edited_at, status (active, archived or retired)` |
-| `cell_notes.csv` | cell | `code, side, note, evidence_snippet_ids, n_cards, n_papers, n_categories, llm_draft, accepted_by, accepted_at` |
-| `recodes.csv` | recode or revert | `event_id, snippet_id, copy, from_code, to_code, from_side, to_side, reason, by, at, reverted` |
+| `assignments.csv` | card (one per snippet, family and side, plus extra copies) | `card_id, snippet_id, copy, reference, open_codes, original_family_id, family_id, family_name, n_families, parties, original_parties, side (buyer, seller or context), twin_card_id, pair_question, role (core or context), stance, recoded, category_id, category_name, shared_label, exemplar, last_moved_by, last_moved_at` |
+| `categories.csv` | category pile | `category_id, family_id, family_name, name, definition, inclusion_note, shared_label, n_core_cards, n_snippets, n_papers, n_buyer, n_seller, n_twin_pairs, n_context, context_party_counts, exemplar_ids, created_by, last_edited_by, last_edited_at, status (active, archived or retired)` |
+| `cell_notes.csv` | cell (family) | `family_id, family_name, codes, note, evidence_snippet_ids, n_core_cards, n_buyer, n_seller, n_context, n_papers, n_categories, llm_draft, accepted_by, accepted_at` |
+| `recodes.csv` | recode or revert | `event_id, card_id, snippet_id, from_family, to_family, from_parties, to_parties, from_role, to_role, reason, by, at, reverted` |
+| `families.csv` | family and code pair | `family_id, family_name, description, code, grid_row, grid_col, n_cards, source_file` (one row per family and listed code; a family with no codes listed has one row with `code` blank) |
 | `notes.csv` | note or comment | `id, type, attached_to, author, at, text, resolved` |
-| `events.csv` | event | The fields in Section 7, `before` and `after` as text |
-| `positions.csv` | card, pile or note | `id, type, x, y` |
+| `events.csv` | event | The fields in Section 9, `before` and `after` as text |
+| `positions.csv` | card, pile, interpretation or note | `id, type, x, y, w, h` (`w` and `h` filled for interpretation rectangles only; an interpretation's `x` and `y` are relative to its cell, since cells grow) |
 | `relations.csv` | relation | `relation_id, from_category, to_category, relation, direction, condition, third_category, mechanism_note, basis, status, evidence_snippet_ids, n_evidence_papers, n_documents, n_measures, n_proposes, n_critiques, author, created_at` |
 | `propositions.csv` | proposition candidate | `proposition_id, relation_id, wording, author, edited_at` |
+| `interpretations.csv` | saved version of an interpretation (creation, save, member change or status change); also downloadable alone from the Interpretations list (Section 7) | `interpretation_id, version, is_current, event_id, action, by, at, family_id, side_mix, n_context, title, co_value_summary, resources, co_creation, integration, value_in_context, fields_changed, dimensions_filled, status, status_reason, member_ids, n_cards, n_snippets, n_papers, category_ids, shared_labels, categories_version, created_by, created_at` |
+| `interpretation_members.csv` | card in an interpretation, current or removed | `interpretation_id, card_id, snippet_id, family_id, role_at_add, added_by, added_at, category_id_at_add, category_name_at_add, shared_label_at_add, family_at_add, side_at_add, category_id_now, family_now, side_now, role_now, outside_rectangle, recoded_out, removed_by, removed_at, removal_reason` |
 
 How the outputs are used downstream:
 
-- **Figure 5 and Table 2.** A script reads `categories.csv`, `cell_notes.csv` and `assignments.csv` and writes one cell per code × side: category names, card, snippet and paper counts, exemplar citations, and the cell note. Side counts use the split-into-sides view, so a multi card counts under each side of its pair. Every copy counts fully in its cell and category; paper counts use distinct papers.
-- **Co-word script.** `coword_crosslevel.py` needs one change: a new `--assignments` option that reads `assignments.csv` and uses side plus category (or side plus shared label) as its items, so co-occurrence can be read at category level.
+- **Figure 5 and Table 2.** A script reads `categories.csv`, `cell_notes.csv` and `assignments.csv` and writes one cell per family × side (buyer, seller) from each category's buyer and seller cards: category names, card, snippet and paper counts, exemplar citations, and the cell note. Each card counts under its own side, so a snippet with both parties counts once under buyer and once under seller. Context cards are reported in a separate column per family, by side or pair, and are not counted in the buyer and seller cells. The family's codes are listed for information. Every card counts fully in its family and category, so a snippet with cards in two families counts in both; paper counts use distinct papers.
+- **Co-word script.** `coword_crosslevel.py` needs one change: a new `--assignments` option that reads `assignments.csv` and uses side plus category (or side plus shared label, or side plus family) as its items, so co-occurrence can be read at category or family level. Context cards are kept or dropped with a `--context` switch.
 - **Discussion.** `relations.csv` and `propositions.csv` feed manuscript Section 6, where integration across value forms is taken up.
-- **Appendix D.** `recodes.csv`, `events.csv` and the move summary from Section 7.
+- **Meta-interpretation.** `interpretations.csv` gives each reading by dimension, and its earlier versions show how the reading changed and was decided. `interpretation_members.csv` gives the cards and categories each reading rests on, both when it was drawn and now. Read by dimension across families, they feed manuscript Section 6 alongside the relations.
+- **Appendix D.** `recodes.csv`, `events.csv`, the move summary from Section 9, and the interpretation status changes, as the record of interpretive decisions.
 
 ## Usability and readability
 
@@ -269,15 +454,17 @@ Someone who has never seen the board should be able to move a card, make a pile 
 | Card text size | 14 px quotation text, 15 px full quotation in the side panel, line height 1.45 |
 | Card width | 280 px collapsed; the side panel is 420 px |
 | Contrast | Text at WCAG AA (4.5:1) on cards, panels and notes, in light and dark mode |
-| Side colours | Distinguishable for common colour blindness, always paired with the letter badge |
-| Core actions | Move a card, create a pile, add a note, open a card: one gesture or one click each |
+| Side colours | Buyer and seller colours distinguishable for common colour blindness, always paired with the letter badge; context cards neutral |
+| Core actions | Move a card, create a pile, add a note, open a card, draw an interpretation: one gesture or one click each |
+| Side tints | Card text keeps AA contrast (4.5:1) on the buyer and seller tints and on the context grey, in light and dark mode. Buyer and seller are told apart in greyscale by their badges |
+| Interpretation marking | The neutral wash behind an interpretation keeps member cards' side tints readable; the ID chip and dimension markers always accompany it |
 | Labels | Plain words on every button ("New pile", "Split out", "Export"); icons only beside words |
 | Help | A help panel listing every gesture and shortcut; a one-screen tour on first sign-in |
 | Keyboard | Arrow keys move a selected card between piles in the pile list; Enter opens a card; Esc closes panels |
 | Performance | 6,000 cards pan and zoom smoothly (30 frames per second or better) on a recent laptop; the board loads in under 5 seconds |
 | Browsers | Current Chrome, Safari, Edge and Firefox on desktop; a tablet can view and comment |
 
-The interface should stay quiet: white or near-white canvas, thin borders, one accent colour for selection, no shadows or gradients. Colour is reserved for side and for a person's presence, so it always means something.
+The interface should stay quiet: white or near-white canvas, thin borders, one accent colour for selection, no shadows or gradients. Colour is reserved for side and for a person's presence, so it always means something. Side colour is carried by the cards themselves (tint, stripe and badge) and is spent only on buyer and seller, so they stand apart inside a cell and context cards recede. Interpretations use no colour of their own: a neutral wash and outline, always paired with the ID chip.
 
 ## Architecture and hosting
 
@@ -291,14 +478,15 @@ Netlify Database documents no live subscriptions, and Functions answer one reque
 | --- | --- | --- |
 | Web app | React single-page app on Netlify hosting | Private repository; no real data in the repository or the build |
 | Canvas | React Flow (`@xyflow/react`), MIT licence | Built-in pan, zoom, minimap, drag and multi-select, and an option to render only visible cards. Konva (MIT) is the fallback if the 6,000-card test lags |
-| API | Netlify Functions, one endpoint per action: sign-in, import, move, copy, pile edit, note, comment, relation, events-since, snapshot, export | Each call checks the session, then writes the change and its event in one transaction |
+| API | Netlify Functions, one endpoint per action: sign-in, upload and import preview, import confirm, move, copy, pile edit, interpretation, note, comment, relation, events-since, snapshot, export | Each call checks the session, then writes the change and its event in one transaction |
 | Data | Netlify Database (Postgres) | Credit-based plans only. Default sleep setting: the database pauses after 5 idle minutes and the first request after that waits for it to resume, which is acceptable |
-| Snapshots | Netlify Blobs, as CSV files | Downloadable as a ZIP for the off-site copy |
+| Workbook parsing | ExcelJS (MIT), in the import Function | Reads `.xlsx` on the server; uploaded files up to 6 MB |
+| Saved states and snapshots | Netlify Blobs, as CSV files, with the uploaded workbooks | Downloadable as a ZIP for the off-site copy |
 | Sign-in | Each person signs in with their Wayne State access ID, checked by a Function against a hash stored in the `users` table | Access IDs are used across university systems and are not secret, so anyone who knows one could sign in as that person. A board passcode entered alongside the access ID would close this (open decisions). Sessions: random tokens in an HTTP-only, secure cookie, stored in `sessions`, 12-hour expiry; five failed attempts lock sign-in for 15 minutes. The IDs themselves are not written in this document or the repository |
 | Live updates | Polling the event log every 1 to 2 seconds | If this feels slow on a call, a hosted realtime service can be added later for presence only |
 | Environments | Two separate Netlify projects, mock and real | Deploy previews copy the production database, so a preview of the real project would carry real data; mock work stays in its own project |
 
-Database tables: `snippets` (read-only after import), `cards` (one row per copy: snippet, copy number, original and current code and side, current category and position), `categories`, `category_labels`, `cell_notes`, `notes`, `comments`, `locks` (with expiry times), `relations`, `relation_evidence`, `propositions`, `events`, `users` (the three people, their roles and sign-in hashes), `sessions`. The `events` table accepts inserts only: the database role the Functions use is granted INSERT and SELECT on it, with UPDATE and DELETE revoked, so no code path can rewrite history. Snapshots live in Netlify Blobs, not in the database.
+Database tables: `snippets` (read-only after import), `imports` (uploaded files, checksums, report, board version), `families` (from the `Families` sheet and the `families` column; listed codes kept for information), `saved_states` (name, note, who, when, protected or not, Blobs key), `cards` (one row per card: snippet, family, copy number, original and current family and side, core or context, current category and position), `categories`, `category_labels`, `cell_notes`, `interpretations` (current fields, status, and rectangle relative to its cell), `interpretation_members` (current and removed members, each with its context when added), `notes`, `comments`, `locks` (with expiry times), `relations`, `relation_evidence`, `propositions`, `events`, `users` (the three people, their roles and sign-in hashes), `sessions`. The `events` table accepts inserts only: the database role the Functions use is granted INSERT and SELECT on it, with UPDATE and DELETE revoked, so no code path can rewrite history. Interpretation versions are not stored in a table of their own. They are read from the `events` table, which already holds the changed text of every save. Snapshots live in Netlify Blobs, not in the database.
 
 Access and data handling: the snippets are verbatim quotations from copyrighted papers and the coding is unpublished, so the site is never public. Every page and every Function requires sign-in, search engines are blocked, and the admin can revoke a person's access at once. Netlify team members with the Owner or Developer role can also view the production database in the Netlify dashboard (Developers read-only), so the Netlify team should include only Kwame and Malak.
 
@@ -308,51 +496,86 @@ Sources, checked 2 November 2026: [Netlify Database GA](https://www.netlify.com/
 
 The board goes live on mock data first. No real quotation is uploaded until the acceptance tests below pass and access control is confirmed.
 
-**Mock dataset.** A script generates `mock_snippets.json` with 300 invented snippets: invented sentences about NFT value (no text copied from any paper), invented paper IDs such as `mock_paper_017`, real codebook IDs at the real rate of about 1.9 codes per snippet (about 570 cards), and the real proportions of sides (about 51% buyer, 32% multi, 11% brand seller, 4% platform, 2% community), with multi pairs assigned at random.
+**Mock dataset.** A script generates a mock upload workbook with the same `Snippets` and `Families` sheets and columns as the real one, holding 300 invented snippets: invented sentences about NFT value (no text copied from any paper), invented paper IDs such as `mock_paper_017`, real codebook IDs at the real rate of about 1.9 codes per snippet (about 570 cards), and a `parties` column in the real proportions (about 60% with the buyer, 19% with the seller, 7% with both, and 28% with neither, so context). Its `families` column puts snippets in eight invented families, about a third of them in two or more, with some blank (No family). A few multi rows have no `pairs`, one family is missing from the `Families` sheet, and one row has an unknown code, so every warning is exercised.
 
 | Phase | Data | Goal | Who |
 | --- | --- | --- | --- |
 | 0. Mock | 300 mock snippets | Build and pass the acceptance tests | Malak builds; Kwame tests |
-| 1. Pilot | 300 real snippets, a sample stratified by side and code, from the adjudicated sheet | Check that pile-level sorting works and that cards are readable | Kwame and Malak, one or two sessions |
+| 1. Pilot | 300 real snippets, a sample stratified by side and family, prepared from the adjudicated workbook, the multi-party marking and the axial codebook | Check that pile-level sorting works and that cards are readable | Kwame and Malak, one or two sessions |
 | 2. Full | All adjudicated snippets (about 2,600) | Produce the categories for Section 4.1 | Whole team |
 
 Acceptance tests for phase 0:
 
-- [ ] Import of the mock file succeeds; an import with a duplicate `snippet_id` is rejected with a readable report
-- [ ] Every card lands in its code column and side row; a snippet with three codes appears as three linked copies
-- [ ] The multi toggle switches between pairs as rows and split into sides without changing any data
+- [ ] Uploading the mock workbook shows a preview report and imports on confirm; a workbook with a missing column or a repeated `snippet_id` is rejected with the row and column named
+- [ ] Each `Snippets` column lands where Section 3 says: reference as the card's citation, open codes as chips, `families` split on semicolons, and `parties` giving a buyer card, a seller card, both (twins), or a context card
+- [ ] A row with no `parties` imports as an unmarked context card, a family missing from the `Families` sheet gets a cell without a description, and a blank `families` cell sends the snippet to No family; each appears as a warning in the preview
+- [ ] Every snippet gets one card in each family listed in its `families` cell: a snippet listed in two families appears in both cells as two linked cards. Family headers list their codes, and moving a card changes no code
+- [ ] Buyer and seller cards are coloured and badged so they can be told apart in a cell at a glance, and twins highlight each other; context cards are grey, sit in a collapsed Context band, cannot start a pile or be starred, and are counted apart
+- [ ] An upload missing the `Families` sheet still imports, with cells named from the `families` column
+- [ ] One snippet's card in family 1 is put in a pile and an interpretation while its card in family 3 is not, and each card's panel shows only its own
+- [ ] The side highlight dims cards that do not involve the chosen side and the context toggle hides and shows context cards, without changing any data
 - [ ] Three people signed in at once see who is online and each other's moves within two seconds
 - [ ] Two people dragging the same card: one gets the lock, the other sees whose it is
 - [ ] Create, name, define, label, merge, split and archive a category; each appears in the category history. A pile's contents can be read (in place, in the panel, side by side, and by hover peek) before a card is dropped into it
-- [ ] Recode a card to another column and to another row, each with a reason; Revert returns it to its previous cell and pile; all three appear in `recodes.csv`
+- [ ] Move a card to another family, and change a snippet's parties from a card's panel (removing the seller removes its seller cards), each with a reason; Revert returns it to its previous cell and pile; all three appear in `recodes.csv`
 - [ ] Clicking a shared label highlights every pile that carries it
-- [ ] Card history shows every cell and pile a card has been in, with person and time
+- [ ] Card history shows every family and pile a card has been in, with person and time
 - [ ] A note, a comment and a cell note are created, edited and resolved or accepted
+- [ ] An interpretation is drawn with the rectangle tool and another from a selection. Member cards are outlined and chipped over a neutral wash, their side colours stay readable, the rectangle cannot leave its cell, and one can be saved with only the co-value summary filled. Each field shows its short description while being typed in
+- [ ] An interpretation drawn by one person is edited, reshaped and archived by another, and all three people see the same result
+- [ ] Saving an interpretation's fields, adding and removing a member, and setting it agreed, then contested (with a reason) all appear in its History tab. Saving a change to an agreed interpretation returns it to draft
+- [ ] Typing into a field for a minute and then saving writes one event, not one per keystroke or pause
+- [ ] **Export CSV** in the Interpretations list, used by an editor with a filter set, downloads `interpretations.csv` with only the filtered interpretations, one row per version, and `is_current` set on each latest row
+- [ ] A member card moved out of the rectangle, and one moved to another family, stay members and are flagged. The context recorded when each was added is unchanged after its pile is merged
+- [ ] The Interpretations list filters by dimension filled, status and "saved by". "Read by dimension" shows one field across every family
 - [ ] Undo and redo work for one's own last ten actions. A card copied with + appears in both piles, and removing one copy leaves the other
 - [ ] Search and every filter in Section 5 return the right cards
-- [ ] Export produces the nine CSV files in Section 9 with the documented columns
-- [ ] A named snapshot is taken and restored; the log still contains the events between them
-- [ ] The board is rebuilt from the files on Kwame's computer alone and matches the live state
+- [ ] Export produces the twelve CSV files in Section 11 with the documented columns
+- [ ] An editor saves and names a state, works on, and reverts to it; the board matches the saved state, a "Before revert" state was saved first, everyone online sees the notice, and the log still holds the events in between
+- [ ] The Initial state exists after import, cannot be renamed or deleted, and reverting to it returns the board to the import
+- [ ] The board is rebuilt from the files on Kwame's computer alone (the workbooks and the latest saved state) and matches the live state
 - [ ] A signed-out browser and a wrong access ID cannot see any data
-- [ ] 6,000 mock cards (the mock set loaded ten times) pan and zoom without visible lag, and the overview zoom shows the heatmap
+- [ ] 6,000 mock cards (the mock set loaded ten times) pan and zoom without visible lag, and the overview zoom shows each family's tile with its side bar and context count
 
 ## Open decisions
 
 Settled on 2 November 2026:
 
-- **Matrix design.** Cards are laid out by code (columns) and side (rows), and categories are derived inside each cell. No LLM sorting pass.
-- **Recoding allowed.** A card can be dragged to another column or row; each recode is logged with a reason and can be reverted from the card.
-- **Copies.** Import makes one copy per code; a + icon adds more. Every copy counts fully in its cell and category, in the matrix and in the co-word script.
+- **Matrix design.** Cards are laid out by code (columns) and side (rows), and categories are derived inside each cell. No LLM sorting pass. (Replaced on 3 December 2026 by family cells; see below.)
+- **Recoding allowed.** A card can be moved to another family, or have its side changed from its panel; each recode is logged with a reason and can be reverted from the card. (Codes themselves are read-only on the board since 3 December 2026.)
+- **Copies.** Import makes one card per snippet per family (one per code until 3 December 2026); a + icon adds more. Every card counts fully in its cell and category, in the matrix and in the co-word script.
 - **Ahmed** is an editor.
 - **No LLM-written gists.** Cards show the quotation itself.
-- **Stack.** React Flow (MIT) for the canvas, Netlify Database for data, CSV snapshots in Netlify Blobs.
+- **Stack.** React Flow (MIT) for the canvas, Netlify Database for data, CSV snapshots in Netlify Blobs. (ExcelJS added on 3 December 2026 for workbook upload.)
 - **Database sleep.** No always-on database; a few seconds' wait after idle is fine.
 - **Sign-in** with each person's Wayne State access ID, checked in a Function, with users and sessions stored in the database.
 - **Figure 5** is a multilevel typology: each value form read across levels and sides. How value forms integrate with one another is addressed in the Discussion.
 - **Off-site copies** go to Kwame's computer; Malak runs the backups.
 
+Settled on 3 December 2026:
+
+- **Interpretations** support meta-interpretation. A rectangle drawn over cards inside one cell marks its members and holds a co-value summary (the interaction between buyer and seller that itself leads to value), plus the four service-dominant dimensions: resources, co-creation, integration and value-in-context. Each field shows a short description, and every text field is optional. Each interpretation keeps its members' context, its saved versions and its decision status (Section 7).
+- **Shared objects.** Cards, piles and interpretations belong to the board, not to a person. Anyone can move or edit any of them, and everyone sees the same board.
+- **Cells are families.** The grid's rows and columns are higher-order families of codes, given per snippet in the upload's `families` column. A family's codes are listed on its cell for information only. A snippet gets one card per family listed, and each of those cards has its own piles, stars and interpretations. Side rows and the multi view toggle are dropped. This settles the earlier open question on the sorting view for multi cards.
+- **Hedging proposals.** `NEW:` proposals naming hedging or a safe haven count under Financial value, following the axial codebook; standalone diversification proposals keep their own label.
+- **Side from parties.** A card's side is derived from the snippet's parties: buyer, seller, or both (two twin cards per family); no `side` column is uploaded. Buyer and seller cards are tinted, striped and badged so they are told apart inside a cell.
+- **Core and context.** Buyer and seller cards are core. Snippets with neither party (platform, community, regulator, unattributed) give context cards: they can inform a pile or interpretation, but never start one, are never exemplars, and are counted apart.
+- **Workbook upload.** The data set is built in the app from one uploaded `.xlsx` workbook: a `Snippets` sheet (`snippet_id`, `reference`, `snippet`, `open_codes`, `families`, `parties`, and optional stance, page, coder and memo) and an optional `Families` sheet with descriptions. The workbook already carries each snippet's families and parties, so those decisions are made when it is prepared, not in the app. It is prepared from Kwame's and Malak's decisions (the human columns and the party marking), with only the family mapping taken from Ahmed's workbooks. A preview report comes before import. The workbook is prepared offline by `utils/build_upload_workbook.py`, which holds no data; workbooks and data files are ignored by git.
+- **Families.** The seven value families of the axial codebook (`NFT_Valuation_Proposed_Axial_Codebook.md`), applied to each snippet's open codes when the workbook is prepared. B5, D1 and D2 are cross-cutting and belong to no family. Snippets with no family go to a No family cell.
+- **Saved states.** Anyone can save and name a board state and revert to any saved state; the import saves a protected Initial state, and every revert saves the current board first.
+- **Logging grain.** Interpretations are logged once per save, not per keystroke. Anyone can export them to CSV from the Interpretations list.
+- **Sources of the upload.** Codes, side and stance are Kwame's and Malak's decisions (the human columns of the adjudicated review). From Ahmed's files only the family-to-code mapping and the family descriptions are taken; his adjudication and classification columns are not used.
+- **Party marking is final.** Malak's multi-party marking, with Kwame's answers to her questions, is final. A multi snippet with nothing marked names no party and imports as `unattributed` context, which informs its cells without starting piles or interpretations.
+- **Snippets with no family are recoded, not given a new family.** B5, D1 and D2 describe how value arises, not what kind, so they do not become a family of their own. Kwame reviews proposed value codes for the 124 snippets with no family in a recoding workbook before upload (Section 3).
+
 Still open:
 
 - **Board passcode:** whether to add one shared passcode, entered with the access ID, so that knowing someone's access ID is not enough to sign in as them.
-- **Sorting view for multi cards:** pairs as rows (as specified, each card sorted once) or split into sides (each multi card sorted once per side, so a B+S card can join different categories on the buyer and seller sides).
 - **Relation vocabulary:** the seven relation types stand as a draft until Discussion work begins.
+- **Resources field:** one field comparing seller and buyer resources (as specified), or two fields, seller resources and buyer resources, so that each side can be read across cells on its own.
+- **Snippets with no family:** after recoding, some snippets will still carry only cross-cutting codes or diversification proposals. They stay in the No family cell, or could have a `Cross-cutting only` cell of their own. Also open: the families for the two proposed new codes, and whether `NEW: creator_earnings` should instead widen G3 to cover all creator earnings.
+- **Snippet with no side:** one snippet has no stakeholder side in the adjudicated workbook and imports as an unmarked context card unless it is given one.
+- **Merging a revised upload:** whether a revised workbook can be merged into a worked board, or always starts a new board version (as specified).
+- **Interpretations across families:** an interpretation stays inside one family cell (as specified), and cross-family reading happens in the Interpretations list. The alternative is to let a rectangle span adjacent cells, or to add meta-interpretation notes that cite several interpretations.
+- **Interpretations in Relate mode:** whether an interpretation can be the end of a relation arrow, or only category piles can.
+- **Status vocabulary:** draft, agreed, contested and archived stand as a draft.
