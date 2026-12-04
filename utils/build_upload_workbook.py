@@ -11,10 +11,11 @@ Decisions taken from each source:
                once its note holds a reply after a blank line.
   --families   NFT_Human_AI_Agreement.xlsx, sheet "Families and codes". Only the family-to-code
                mapping is taken from it (rows whose Level is "Value family").
-  --recode     Optional. No family recoding.xlsx: codes added to snippets that reached no family. Sheet
-               Recoding, column decision: Y adds proposed_codes, N adds nothing, other text gives the codes
-               to add, blank means not reviewed (ignored). Sheet New codes maps a new code to a family when
-               its family column is filled. Added codes are appended to the snippet's open codes.
+  --recode     Optional. No family recoding.xlsx, the team's recoding of snippets that reached no family.
+               Sheet Recoding, column proposed_additional_codes: the codes to add, appended to the snippet's
+               open codes. A snippet listed there with no code, or with decision "Exclude", is dropped from
+               the upload (agreed 4 December 2026). Sheet New codes maps a new code to a family when its
+               family column is filled.
   --codebook   NFT_Valuation_Proposed_Axial_Codebook.md. Supplies each family's description, and the
                rule (agreed by the team) that a NEW: proposal naming hedging or a safe haven counts
                under Financial value. Standalone diversification proposals keep their own label.
@@ -124,7 +125,7 @@ def main():
     mk = pd.read_excel(a.multi, "Multi_rows")
     marks = {(r["paper"], r["highlight_id"]): r for _, r in mk.iterrows()}
 
-    added, recode_log = {}, []
+    added, recode_log, dropped = {}, [], {}
     if a.recode:
         nc = pd.read_excel(a.recode, "New codes").fillna("")
         for _, r in nc.iterrows():
@@ -134,13 +135,14 @@ def main():
             if fam:
                 code_to_fams.setdefault(code, []).append(fam)
                 fam_codes[fam] = fam_codes[fam] + [code]
-        rc = pd.read_excel(a.recode, "Recoding").fillna("")
+        rc = pd.read_excel(a.recode, "Recoding", dtype=str).fillna("")
+        col = "proposed_additional_codes" if "proposed_additional_codes" in rc else "proposed_codes"
         for _, r in rc.iterrows():
-            d = str(r["decision"]).strip()
-            if not d:
-                continue
-            add = [] if d.upper() == "N" else split_codes(r["proposed_codes"]) if d.upper() == "Y" else split_codes(d)
-            added[r["snippet_id"]] = add
+            add = split_codes(r[col])
+            excluded = str(r.get("decision", "")).strip().lower() == "exclude"
+            added[r["snippet_id"]] = [] if excluded else add
+            if excluded or not add:
+                dropped[r["snippet_id"]] = "excluded" if excluded else "no code added"
 
     rows, issues = [], []
     kept = rv[rv["human"].notna() & (rv["human"].astype(str).str.strip() != "")]
@@ -152,7 +154,10 @@ def main():
             before = list(codes)
             codes += [c for c in added.pop(sid) if c not in codes]
             recode_log.append({"snippet_id": sid, "codes_before": ", ".join(before),
-                               "codes_added": ", ".join(c for c in codes if c not in before)})
+                               "codes_added": ", ".join(c for c in codes if c not in before),
+                               "outcome": f"dropped ({dropped[sid]})" if sid in dropped else "recoded"})
+            if sid in dropped:
+                continue
         fams = []
         for c in codes:
             for f in families_of(c, code_to_fams):
@@ -186,7 +191,7 @@ def main():
     for sid in added:
         issues.append({"snippet_id": sid, "marking_row_no": "", "coder": "", "parties_now": "", "malak_note": "",
                        "problem": "in the recoding workbook but not among the snippets"})
-    recoded = pd.DataFrame(recode_log, columns=["snippet_id", "codes_before", "codes_added"])
+    recoded = pd.DataFrame(recode_log, columns=["snippet_id", "codes_before", "codes_added", "outcome"])
     recoded["families_now"] = recoded.snippet_id.map(dict(zip(snip.snippet_id, snip.families)))
     if snip.snippet_id.duplicated().any():
         sys.exit("duplicate snippet_id: " + ", ".join(snip.snippet_id[snip.snippet_id.duplicated()]))
@@ -217,8 +222,8 @@ def main():
         ("Party source", f"{a.multi} (Multi_rows sheet)"),
         ("Family mapping", f"{a.families} (Families and codes sheet, Value family rows)"),
         ("Family descriptions", a.codebook),
-        ("Recoding", f"{a.recode}: {len(recoded)} snippets reviewed, {int((recoded.codes_added != '').sum())} given codes, "
-                     f"{int((recoded.families_now != '').sum())} now in a family (Recoded sheet)" if a.recode else "none"),
+        ("Recoding", f"{a.recode}: {len(recoded)} snippets reviewed, {int((recoded.outcome == 'recoded').sum())} given codes, "
+                     f"{int(recoded.outcome.str.startswith('dropped').sum())} dropped (Recoded sheet)" if a.recode else "none"),
         ("Snippets", len(snip)),
         ("Snippets with a buyer or seller party (core)", core_snips),
         ("Snippets with both buyer and seller (two cards per family)", int(snip.parties.map(lambda p: "buyer" in p.split(", ") and "seller" in p.split(", ")).sum())),
@@ -245,7 +250,7 @@ def main():
             recoded.to_excel(w, sheet_name="Recoded", index=False)
         for name, widths in {"Snippets": [42, 36, 80, 22, 40, 24, 11, 8, 8],
                              "Families": [34, 90, 22, 9, 9], "Notes": [52, 110], "To check": [70, 14, 9, 48, 28, 90],
-                             **({"Recoded": [70, 24, 30, 50]} if a.recode else {})}.items():
+                             **({"Recoded": [70, 24, 30, 26, 50]} if a.recode else {})}.items():
             ws = w.sheets[name]
             ws.freeze_panes = "A2"
             for i, wd in enumerate(widths):

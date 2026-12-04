@@ -1,6 +1,6 @@
 # Value Matrix Board: Specification
 
-Nov 2, 2026 · @Kwame · revised Dec 3, 2026 (family cells, core and context cards, interpretations as the lowest level, sticky-note canvas)
+Nov 2, 2026 · @Kwame · revised Dec 4, 2026 (family cells, core and context cards, interpretations as the lowest level, sticky-note canvas, two-part delivery)
 
 ## Purpose and scope
 
@@ -19,12 +19,14 @@ The families and their interpretations, split by side, are Figure 5, the multile
 
 Scale, from the upload workbook built from the team's own decisions (the human columns of the adjudicated workbook, Malak's party marking, and the family mapping in Ahmed's agreement workbook; Section 3):
 
-- **Snippets:** 2,619, of which 1,890 have a buyer or seller party (185 have both) and 729 are context only.
-- **Cards:** 4,252, counting one buyer card and one seller card per family for each snippet with both parties.
-  - The largest families are Financial value (613 buyer, 164 seller, 276 context) and Rarity and provenance (492 buyer, 181 seller, 277 context).
-  - The smallest is Quality and aesthetics (193 buyer, 44 seller, 75 context).
-- **Repeats:** 981 snippets have cards in more than one family.
-- **No family:** 124 snippets, 113 of them with only cross-cutting codes (B5, D1, D2) and 11 with only `NEW:` proposals that no family covers (such as portfolio diversification). Of these, 41 have a seller party. All 124 are being recoded (Section 3), so the count will fall.
+- **Snippets:** 2,572, of which 1,867 have a buyer or seller party (178 have both) and 705 are context only. 1,559 have the buyer and 486 the seller (308 the seller alone).
+- **Cards:** 4,205, counting one buyer card and one seller card per family for each snippet with both parties.
+  - The largest families are Financial value (628 buyer, 174 seller, 281 context) and Rarity and provenance (500 buyer, 185 seller, 282 context).
+  - The smallest is Quality and aesthetics (194 buyer, 45 seller, 77 context).
+- **Repeats:** 986 snippets have cards in more than one family (715 in two, 196 in three, 75 in four or more).
+- **No family:** none. The 124 snippets that reached no family (113 with only cross-cutting codes, 11 with only diversification proposals) were recoded on 4 December 2026: 77 were given value codes and 47 that name no value were dropped (Section 3).
+
+**Delivery in two parts.** Part 1 builds the whole board as a local stack that anyone on the team can stand up with `docker compose up`: the web app and API in one container and Postgres in another, on mock data. Part 2 moves the same code to Netlify, with the API on Netlify Functions and the data in Netlify Database, once Part 1 passes its acceptance tests (Sections 13 and 14).
 
 Out of scope for this tool:
 
@@ -115,27 +117,32 @@ The app gives each family a short ID in sheet order, or in order of first appear
 
 - **Codes, side and stance** come from the human columns of the adjudicated review workbook (`Stage_3_Adjudicated_Review.xlsx`, sheet `Review`): Kwame's and Malak's decisions. `snippet_id`, `reference`, `snippet` and `coder` come from the same sheet.
   - The `choice` column, the `Proposed New Code` column and Ahmed's classification column in `review_sheet.xlsx` are not used.
-  - Rows the reviewer deleted (blank `human`) are left out, which leaves 2,619 snippets.
+  - Rows the reviewer deleted (blank `human`) are left out, which leaves 2,619 snippets. Recoding then drops 47 that name no value (below), which leaves 2,572.
 - **`parties`** comes from the human side, and for multi snippets from Malak's marking (`Stage 3 multi party marking - Malak.xlsx`, sheet `Multi_rows`).
   - A buyer side gives `buyer`, and a brand seller side gives `seller`.
   - A multi snippet gets both parties of each pair marked `discussed`, plus `unattributed` and the words of `other_pair`, split on "and" and on slashes (`seller and regulator` gives `seller, regulator`; `buyer/platform` gives `buyer, platform`). Its `question` flag becomes `pair_question`.
-  - The marking is final (Kwame settled Malak's questions on 3 December 2026). A multi snippet with nothing marked names no party, so it gets `unattributed` and serves as context in its cells; 103 do. A `question` counts as settled once its note holds Kwame's reply after a blank line, and only a still-unanswered question becomes `pair_question`.
+  - The marking is final (Kwame settled Malak's questions on 3 December 2026). A multi snippet with nothing marked names no party, so it gets `unattributed` and serves as context in its cells; 101 do. A `question` counts as settled once its note holds Kwame's reply after a blank line, and only a still-unanswered question becomes `pair_question`.
   - Remaining rows are listed on the workbook's To check sheet, with their `row_no` in the marking workbook, the coder, the problem, the parties the board would use now and Malak's note. Any change is made in the marking workbook's `Multi_rows` sheet, not in the upload workbook, and the upload workbook is then rebuilt.
 - **`families`** comes from the family mapping on the "Families and codes" sheet of Ahmed's agreement workbook (`NFT_Human_AI_Agreement.xlsx`), applied to the open codes. Only that mapping is taken from Ahmed's files. A snippet gets every family any of its codes belongs to.
   - The cross-cutting codes B5, D1 and D2 belong to no family.
   - A `NEW:` proposal that names hedging or a safe haven counts under Financial value, as the axial codebook directs and the team agreed on 3 December 2026. That covers 18 distinct labels on 80 snippets, including proposals that name diversification as well. A standalone diversification or portfolio-risk proposal keeps its own label and stays unmapped, as do all other proposals.
-  - **Recoding snippets with no family.** The 124 snippets that reach no family are listed in a recoding workbook (`No family recoding.xlsx`, git-ignored), each with proposed codes from Claude, the families they would give, a confidence and a reason. Kwame reviews each one: `Y` accepts the proposal, `N` adds nothing, or he types the codes to add instead. The build (`--recode`) appends accepted codes to the snippet's open codes, so families still follow from codes, and lists every change on a Recoded sheet of the upload workbook for Appendix D. Two new codes are proposed where no existing code fits: `NEW: creator_earnings`, for what creators and brands earn from primary sales (G3 covers only resale royalties), and `NEW: brand_marketing_value`, for NFTs as brand marketing tools. Each maps to a family only once one is entered for it. Snippets with no value claim keep only their cross-cutting codes.
+  - **Recoding snippets with no family.** The 124 snippets that reached no family were listed in a recoding workbook (`No family recoding.xlsx`, git-ignored) with value codes proposed by Claude, and Kwame settled the codes to add in its `proposed_additional_codes` column on 4 December 2026. The build (`--recode`) appends those codes to the snippet's open codes, so families still follow from codes, and lists every outcome on a Recoded sheet of the upload workbook for Appendix D.
+    - **77 recoded.** The codes added were G5 (29 snippets), G2 (13), G4 (8), A1 (6), B1 and E1 (4 each), A2, A5 and B2 (3 each), C1, C2, E2 and B3 (2 each), and F1 and G1 (1 each). 30 of these snippets have a seller party and 39 a buyer party.
+    - **47 dropped.** A snippet left with no code to add (46), or marked `Exclude` (1), names no value form and is left out of the upload. 11 of them had a seller party and 19 a buyer party.
+    - No new codes were adopted; the proposed `NEW: creator_earnings` and `NEW: brand_marketing_value` were set aside in favour of existing codes.
 - The `Families` sheet takes its codes from the same mapping and its descriptions from Ahmed's axial codebook (`NFT_Valuation_Proposed_Axial_Codebook.md`):
 
-| Family | Codes | What the family captures (abridged) |
-| --- | --- | --- |
-| Practical use and access | A1, B1, G4 | What the NFT enables, how efficiently it works, and benefits a holder can use or redeem |
-| Quality and aesthetics | A2, A6 | Admiration for technical or artistic accomplishment, and appreciation of beauty or style |
-| Experience, emotion, and learning | A5, B3, B4 | Enjoyment, feelings tied to the asset, and curiosity or learning through participation |
-| Identity and social standing | F1, A3, A4 (status, esteem and signaling), C1, C2 | How ownership shapes the self, communicates identity, or confers recognition and rank |
-| Belonging and community | B2, E1, E2 | Affiliation with a group, membership in a project community, and the practices that sustain it |
-| Rarity and provenance | G1, G2 | The token's rarity or its verifiable history of creation and ownership |
-| Financial value | G3, G5, and `NEW:` proposals naming hedging or a safe haven | Resale income, expected appreciation, or hedging and safe-haven value |
+| Family | Codes | Snippets | Cards (buyer, seller, context) | What the family captures (abridged) |
+| --- | --- | ---: | --- | --- |
+| Practical use and access | A1, B1, G4 | 611 | 368, 151, 153 | What the NFT enables, how efficiently it works, and benefits a holder can use or redeem |
+| Quality and aesthetics | A2, A6 | 294 | 194, 45, 77 | Admiration for technical or artistic accomplishment, and appreciation of beauty or style |
+| Experience, emotion, and learning | A5, B3, B4 | 357 | 283, 51, 44 | Enjoyment, feelings tied to the asset, and curiosity or learning through participation |
+| Identity and social standing | F1, A3, A4 (status, esteem and signaling), C1, C2 | 413 | 304, 72, 69 | How ownership shapes the self, communicates identity, or confers recognition and rank |
+| Belonging and community | B2, E1, E2 | 324 | 190, 71, 83 | Affiliation with a group, membership in a project community, and the practices that sustain it |
+| Rarity and provenance | G1, G2 | 902 | 500, 185, 282 | The token's rarity or its verifiable history of creation and ownership |
+| Financial value | G3, G5, and `NEW:` proposals naming hedging or a safe haven | 1,028 | 628, 174, 281 | Resale income, expected appreciation, or hedging and safe-haven value |
+
+Counts are from the current upload workbook (4 December 2026). A snippet counts in every family it belongs to.
 
 In this mapping no code belongs to two families, so snippets repeat across families only because their codes span families.
 
@@ -151,7 +158,7 @@ Import lays every card out from the `families` and `parties` columns of the `Sni
 
 *Mock-up of the board (also the draft of Figure 5). Interpretation titles, field text and sticky counts are illustrative; sticky text is shown as placeholder lines.*
 
-- **Family areas (cells):** one per family, laid out as a grid of rows and columns (positions from the `Families` sheet). One further area comes last: **No family**, for snippets whose `families` cell is blank. It works like a family area. Each area is a framed white region on the canvas, like an area in a whiteboard tool, holding its loose stickies and its interpretations. An area grows to fit; a collapsed area shows its buyer, seller and context counts and its interpretation titles. An empty family stays visible, greyed, so gaps show.
+- **Family areas (cells):** one per family, laid out as a grid of rows and columns (positions from the `Families` sheet). One further area comes last: **No family**, for snippets whose `families` cell is blank (none in the current upload, which keeps it for later uploads). It works like a family area. Each area is a framed white region on the canvas, like an area in a whiteboard tool, holding its loose stickies and its interpretations. An area grows to fit; a collapsed area shows its buyer, seller and context counts and its interpretation titles. An empty family stays visible, greyed, so gaps show.
 - **Area label and header:** the family's name sits on a label tab at the area's top-left edge and stays pinned while panning through the area. Inside the top of the area are the family's description and the codes it includes as small chips (ID and name, with the codebook definition on hover), taken from the `Families` sheet's `codes` column. The chips are information only. Stickies are not grouped by code inside an area, and moving a sticky does not change its codes.
 - **Cards (stickies):** in each family listed for a snippet, one buyer sticky if its parties include the buyer, one seller sticky if they include the seller (so a snippet with both gets two), and one context sticky if they include neither. Each sticky is its own object. It has its own interpretation, star, position and history, so the same snippet can be read one way in one family and another way in another, or from the buyer's side and the seller's. All of a snippet's stickies are linked (Section 5), and each counts fully in its family.
 - **Loose stickies:** stickies not yet in an interpretation sit at the top of the area under the heading "Not yet in an interpretation", in bands: buyer, seller, then a **Context** band. The context band is collapsed by default, showing its count; one click opens it. Interpretations take stickies from any band.
@@ -465,15 +472,39 @@ The interface should feel like a sticky-note whiteboard but stay quiet: a light 
 
 ## Architecture and hosting
 
-The board runs entirely on Netlify: the web app on Netlify hosting, the API on Netlify Functions, and the data in Netlify Database, a managed Postgres database generally available on credit-based plans since 28 April 2026. Browsers never connect to the database directly; every read and write goes through a Function that first checks the person's sign-in.
+The board is delivered in two parts. **Part 1** runs the whole board locally in Docker, so it can be built and tested on mock data without a hosting account. **Part 2** moves the same code to Netlify once Part 1 passes its acceptance tests (Section 14). The two parts share the browser app, the API handlers, the SQL migrations and the data model; only the host around them changes. Browsers never connect to the database directly in either part: every read and write goes through an API handler that first checks the person's sign-in.
 
 &#91;embedded content: board architecture · app host, shared database, imports and exports\]
 
-Netlify Database documents no live subscriptions, and Functions answer one request at a time, so live updates work by polling. Each browser asks a Function every one to two seconds for events newer than the last one it has. The append-only event log makes this one cheap query, and with three to five people boards stay in step within about two seconds. Live cursors are dropped; presence is a list of who is online and who holds each soft lock.
+Live updates work by polling in both parts. Each browser asks the API every one to two seconds for events newer than the last one it has. The append-only event log makes this one cheap query, and with three to five people boards stay in step within about two seconds. Live cursors are dropped; presence is a list of who is online and who holds each soft lock.
+
+### Part 1: local stack (Docker)
+
+`docker compose up` on a clean checkout starts the board at `http://localhost:8888` with an empty database; the admin then uploads the mock workbook. `docker compose down -v` deletes the database and starts over.
+
+| Service | Image | Role |
+| --- | --- | --- |
+| `db` | `postgres:17-alpine` | The database. On first start it runs the SQL files in `netlify/database/migrations` in name order, the same migrations Netlify runs in Part 2. Data lives in a named Docker volume |
+| `app` | Built from the repository's `Dockerfile` (`node:22-slim`) | A small Node server (`server/local.mjs`) that serves the React build and runs the handlers in `netlify/functions` by their `config.path`, runs scheduled handlers on a timer, and starts a local Netlify Blobs server on a folder for saved states and snapshots |
+
+Rules that keep Part 2 a change of host and not a rewrite:
+
+- **Handlers are Netlify Functions from the start.** Each endpoint is a file in `netlify/functions` that exports a default `(Request, context) => Response` and a `config` with its `path` and `method`. Handlers use only `context.ip`, `context.params` and `context.deploy`, which the local server supplies.
+- **One database module.** All queries go through `netlify/lib/db.mjs`, which calls `getDatabase()` from `@netlify/database`. It reads `NETLIFY_DB_URL`, which Compose points at the `db` service, so the same code runs against local Postgres and Netlify Database.
+- **Schema changes are new migration files**, never edits to applied ones. The schema must be brought into line with this specification (families, cards with a core or context role, interpretations and their members, saved states; no categories) by a new migration.
+- **Storage through `@netlify/blobs`.** Saved states and snapshots use `getStore()`; locally it talks to the Blobs server the app starts, on a folder mounted from `./data/blobs`.
+- **No real data in the image or the repository.** Workbooks and CSV files are kept out by `.gitignore` and `.dockerignore`. Part 1 runs on mock data only (Section 14).
+- **Local secrets are local.** The database password in `docker-compose.yml` is for the local container only and is never used on Netlify.
+
+People are added with `scripts/users.mjs` run inside the `app` container. Part 1 is done when its acceptance tests in Section 14 pass on a clean checkout with `docker compose up` alone.
+
+### Part 2: Netlify hosting
+
+Part 2 deploys the Part 1 code to Netlify: the web app on Netlify hosting, the handlers on Netlify Functions, and the data in Netlify Database, a managed Postgres database generally available on credit-based plans since 28 April 2026. The local server, Dockerfile and Compose file stay in the repository for development. Netlify Database documents no live subscriptions, and Functions answer one request at a time, which the polling design above already allows for.
 
 | Layer | Choice | Notes |
 | --- | --- | --- |
-| Web app | React single-page app on Netlify hosting | Private repository; no real data in the repository or the build |
+| Web app | React single-page app on Netlify hosting | No real data in the repository or the build |
 | Canvas | React Flow (`@xyflow/react`), MIT licence | Built-in pan, zoom, minimap, dotted background, drag and multi-select, group nodes (used for family areas and for interpretations as containers), and an option to render only visible stickies. Konva (MIT) is the fallback if the 6,000-card test lags |
 | API | Netlify Functions, one endpoint per action: sign-in, upload and import preview, import confirm, move, copy, interpretation, note, comment, relation, events-since, snapshot, export | Each call checks the session, then writes the change and its event in one transaction |
 | Data | Netlify Database (Postgres) | Credit-based plans only. Default sleep setting: the database pauses after 5 idle minutes and the first request after that waits for it to resume, which is acceptable |
@@ -483,6 +514,8 @@ Netlify Database documents no live subscriptions, and Functions answer one reque
 | Live updates | Polling the event log every 1 to 2 seconds | If this feels slow on a call, a hosted realtime service can be added later for presence only |
 | Environments | Two separate Netlify projects, mock and real | Deploy previews copy the production database, so a preview of the real project would carry real data; mock work stays in its own project |
 
+### Data model and access (both parts)
+
 Database tables: `snippets` (read-only after import), `imports` (uploaded files, checksums, report, board version), `families` (from the `Families` sheet and the `families` column; listed codes kept for information), `saved_states` (name, note, who, when, protected or not, Blobs key), `cards` (one row per card: snippet, family, copy number, original and current family and side, core or context, current interpretation and position), `cell_notes`, `interpretations` (current fields, status, exemplars, and rectangle relative to its family area), `interpretation_members` (current and removed members, each with its context when added), `notes`, `comments`, `locks` (with expiry times), `relations`, `relation_evidence`, `propositions`, `events`, `users` (the three people, their roles and sign-in hashes), `sessions`. The `events` table accepts inserts only: the database role the Functions use is granted INSERT and SELECT on it, with UPDATE and DELETE revoked, so no code path can rewrite history. Interpretation versions are not stored in a table of their own. They are read from the `events` table, which already holds the changed text of every save. Snapshots live in Netlify Blobs, not in the database.
 
 Access and data handling: the snippets are verbatim quotations from copyrighted papers and the coding is unpublished, so the site is never public. Every page and every Function requires sign-in, search engines are blocked, and the admin can revoke a person's access at once. Netlify team members with the Owner or Developer role can also view the production database in the Netlify dashboard (Developers read-only), so the Netlify team should include only Kwame and Malak.
@@ -491,17 +524,33 @@ Sources, checked 2 November 2026: [Netlify Database GA](https://www.netlify.com/
 
 ## Mock data and staged rollout
 
-The board goes live on mock data first. No real quotation is uploaded until the acceptance tests below pass and access control is confirmed.
+The board goes live on mock data first. No real quotation is uploaded until the acceptance tests below pass on Netlify (Part 2) and access control is confirmed. Part 1 builds and tests the board locally on the mock data; Part 2 repeats the tests on Netlify.
 
 **Mock dataset.** A script generates a mock upload workbook with the same `Snippets` and `Families` sheets and columns as the real one, holding 300 invented snippets: invented sentences about NFT value (no text copied from any paper), invented paper IDs such as `mock_paper_017`, real codebook IDs at the real rate of about 1.9 codes per snippet (about 570 cards), and a `parties` column in the real proportions (about 60% with the buyer, 19% with the seller, 7% with both, and 28% with neither, so context). Its `families` column puts snippets in eight invented families, about a third of them in two or more, with some blank (No family). A few multi rows have no `pairs`, one family is missing from the `Families` sheet, and one row has an unknown code, so every warning is exercised.
 
 | Phase | Data | Goal | Who |
 | --- | --- | --- | --- |
-| 0. Mock | 300 mock snippets | Build and pass the acceptance tests | Malak builds; Kwame tests |
-| 1. Pilot | 300 real snippets, a sample stratified by side and family, prepared from the adjudicated workbook, the multi-party marking and the axial codebook | Check that grouping stickies into interpretations works and that stickies are readable | Kwame and Malak, one or two sessions |
-| 2. Full | All adjudicated snippets (about 2,600) | Produce the interpretations for Section 4.1 | Whole team |
+| 0a. Mock, local (Part 1) | 300 mock snippets | Build the board in Docker and pass the acceptance tests and the Part 1 tests | Malak builds; Kwame tests with `docker compose up` |
+| 0b. Mock, Netlify (Part 2) | 300 mock snippets | Deploy to the mock Netlify project and pass the acceptance tests and the Part 2 tests | Malak deploys; Kwame tests |
+| 1. Pilot (Netlify) | 300 real snippets, a sample stratified by side and family, prepared from the adjudicated workbook, the multi-party marking and the axial codebook | Check that grouping stickies into interpretations works and that stickies are readable | Kwame and Malak, one or two sessions |
+| 2. Full (Netlify) | All adjudicated snippets (about 2,600) | Produce the interpretations for Section 4.1 | Whole team |
 
-Acceptance tests for phase 0:
+Part 1 tests (phase 0a, local):
+
+- [ ] On a clean checkout, `docker compose up` builds and starts the board with no other setup, and `http://localhost:8888` shows the sign-in page
+- [ ] The migrations run on first start, and `GET /api/health` reports every check passing (or pending only for people not yet added)
+- [ ] A person added with `scripts/users.mjs` inside the `app` container can sign in; a wrong access ID cannot
+- [ ] The board's state survives `docker compose down` and `up`; `docker compose down -v` starts from an empty database
+- [ ] `npm test` passes inside the `app` container, against the `db` service
+- [ ] No workbook, CSV or other data file is in the image (`.dockerignore`) or the repository (`.gitignore`)
+
+Part 2 tests (phase 0b, Netlify):
+
+- [ ] The same commit deploys to the mock Netlify project with no code changes beyond configuration, and the migrations apply
+- [ ] `GET /api/health` passes on the deployed site, including Blobs and the scheduled snapshot
+- [ ] Every Function and page requires sign-in, and search engines are blocked
+
+Acceptance tests (phases 0a and 0b; each run first locally, then on Netlify):
 
 - [ ] Uploading the mock workbook shows a preview report and imports on confirm; a workbook with a missing column or a repeated `snippet_id` is rejected with the row and column named
 - [ ] Each `Snippets` column lands where Section 3 says: reference as the card's citation, open codes as chips, `families` split on semicolons, and `parties` giving a buyer card, a seller card, both (twins), or a context card
@@ -566,14 +615,17 @@ Settled on 3 December 2026:
 - **Sticky-note canvas.** The board is styled as a sticky-note whiteboard such as Mural: family areas with label tabs on a dotted canvas, cards as square stickies tinted by side, and interpretations as labelled rectangles with their note of fields (mock-up in Section 4, which is also the draft of Figure 5).
 - **Sources of the upload.** Codes, side and stance are Kwame's and Malak's decisions (the human columns of the adjudicated review). From Ahmed's files only the family-to-code mapping and the family descriptions are taken; his adjudication and classification columns are not used.
 - **Party marking is final.** Malak's multi-party marking, with Kwame's answers to her questions, is final. A multi snippet with nothing marked names no party and imports as `unattributed` context, which informs its families without starting interpretations.
-- **Snippets with no family are recoded, not given a new family.** B5, D1 and D2 describe how value arises, not what kind, so they do not become a family of their own. Kwame reviews proposed value codes for the 124 snippets with no family in a recoding workbook before upload (Section 3).
+- **Snippets with no family are recoded, not given a new family.** B5, D1 and D2 describe how value arises, not what kind, so they do not become a family of their own. Kwame reviewed proposed value codes for the 124 snippets with no family before upload: 77 were recoded with existing codes and 47 that name no value were dropped (Section 3, settled 4 December 2026).
+
+Settled on 4 December 2026:
+
+- **Two-part delivery.** Part 1 builds the whole board as a local Docker stack (`docker compose up`: a Node app container and a Postgres container) and passes the acceptance tests on mock data. Part 2 deploys the same handlers, migrations and browser app to Netlify Functions, Netlify Database and Netlify Blobs. Handlers are written as Netlify Functions from the start so that Part 2 is a change of host (Section 13).
 
 Still open:
 
 - **Board passcode:** whether to add one shared passcode, entered with the access ID, so that knowing someone's access ID is not enough to sign in as them.
 - **Relation vocabulary:** the seven relation types stand as a draft until Discussion work begins.
 - **Resources field:** one field comparing seller and buyer resources (as specified), or two fields, seller resources and buyer resources, so that each side can be read across cells on its own.
-- **Snippets with no family:** after recoding, some snippets will still carry only cross-cutting codes or diversification proposals. They stay in the No family cell, or could have a `Cross-cutting only` cell of their own. Also open: the families for the two proposed new codes, and whether `NEW: creator_earnings` should instead widen G3 to cover all creator earnings.
 - **Snippet with no side:** one snippet has no stakeholder side in the adjudicated workbook and imports as an unmarked context card unless it is given one.
 - **Merging a revised upload:** whether a revised workbook can be merged into a worked board, or always starts a new board version (as specified).
 - **Interpretations across families:** an interpretation stays inside one family (as specified), and cross-family reading happens in the Interpretations list and through relations. The alternative is to add meta-interpretation notes that cite several interpretations.
